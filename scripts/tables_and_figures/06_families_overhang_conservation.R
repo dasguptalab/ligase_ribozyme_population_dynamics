@@ -146,7 +146,7 @@ complement_counts_out$tag <- as.factor(complement_counts_out$tag)
 
 # sort the data for plotting
 complement_counts_total <-  complement_counts_out %>% arrange(factor(tag, levels = tag_list))
-complement_counts_total$tag <- factor(complement_counts_total$tag, levels = c("8", "7", "4_3", "3_4", "6", "3_3", "5", "<5"))
+complement_counts_total$tag <- factor(complement_counts_total$tag, levels = tag_list)
 
 # set order of family IDs for plotting
 desired_order <- seq(1, 10)

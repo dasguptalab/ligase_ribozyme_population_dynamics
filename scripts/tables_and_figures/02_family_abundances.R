@@ -93,6 +93,9 @@ for (run_num in min(run_list):max(run_list)) {
 # sort cluster data
 cluster_data <- cluster_data[order(cluster_data$family_ID, decreasing = FALSE),]  
 
+# normalize counts by calculating relative frequencies in reads per million (RPM)
+cluster_data$rel_freq <- (cluster_data$read_abun/100)*1000000
+
 # setup ligation rates and diversity data for plotting
 ligation_rates_data <- cbind(ligation_rates[ligation_rates$stat == "rate",], ligation_rates[ligation_rates$stat == "error", "value"])
 ligation_rates_data <- ligation_rates_data[ , !(names(ligation_rates_data) %in% c("stat", "stat_color"))]
@@ -145,6 +148,23 @@ cluster_abundances_plot <- ggplot(data=cluster_data, aes(x=as.character(run_name
 exportFile <- paste(out_dir, "/family_percent_abundances.png", sep = "")
 png(exportFile, units="in", width=5, height=4, res=300)
 print(cluster_abundances_plot)
+dev.off()
+
+# line plot with log RPM per round for each of the families
+log_rpm_plot <- ggplot(data=cluster_data, aes(x=as.character(run_name), y=log10(rel_freq), group=family_ID, color=cluster_color))+
+  geom_line(size = 1.25) +
+  geom_point(size = 2.75) +
+  theme_classic(base_size = 16) +
+  scale_color_identity(name = "Family", labels = cluster_data$family_ID, breaks = cluster_data$cluster_color, guide = "legend") +
+  scale_y_continuous(limits=c(0, 6), breaks=seq(0, 6, 1)) +#, labels = function(x) paste0(x, "%")) +
+  guides(y = guide_axis(cap = "upper"), x = guide_axis(cap = "upper")) +
+  theme(axis.line = element_line()) +
+  ylab("Log RPM") +
+  xlab("Round")
+# save the plot
+exportFile <- paste(out_dir, "/family_log10_RPM.png", sep = "")
+png(exportFile, units="in", width=5, height=4, res=300)
+print(log_rpm_plot)
 dev.off()
 
 # retrieve peak counts and abundances
