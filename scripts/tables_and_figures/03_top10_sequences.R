@@ -41,6 +41,7 @@ rounds <- c(1, 2, 3, 4, 5, 6, 7, 8)
 # numbers of high quality reads
 #quality_doped <- c(1039660, 1067585, 1033048, 866423, 981844, 916485, 582260, 889374, 865509, 807849, 1143871)
 #quality <- c(1039660, 1067585, 1033048, 866423, 981844, 916485, 582260, 889374)
+quality <- c(1039660, 1067585, 1033048, 866423, 981844, 916485, 582260, 889374)
 
 # read in sequence count data
 seqs_counts <- read.csv("/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/09d_quantified_top10_above2/counts_plot_table_noDoped.csv", colClasses=c("run_name"="character", "counts_run_name"="character", "sequence_ID"="character"))
@@ -150,6 +151,73 @@ exportFile <- paste(out_dir, "/top10_sequence_log_counts.png", sep = "")
 png(exportFile, units="in", width=20, height=10, res=300)
 print(grid_log_counts_plot + theme_classic(base_size = 14))
 dev.off()
+
+# calculate percent abundance
+seqs_counts$read_abun <- rep("NA", nrow(seqs_counts))
+# loop over each run
+for (run_num in 1:8) {
+  # add read abundances
+  seqs_counts[seqs_counts$counts_run_name == run_num, "read_abun"] <- 100*seqs_counts[seqs_counts$counts_run_name == run_num, "counts"]/quality[run_num]
+}
+seqs_counts$read_abun <- as.numeric(seqs_counts$read_abun)
+
+# normalize counts by calculating relative frequencies in reads per million (RPM)
+seqs_counts$rel_freq <- (seqs_counts$read_abun/100)*1000000
+seqs_counts$log_rel_freq <- log10(seqs_counts$rel_freq)
+seqs_counts[seqs_counts$log_rel_freq == -Inf, "log_rel_freq"] <- NA
+
+# initialize plot data
+RPM_heatmap_list <- vector('list', 8)
+
+# loop over each round and create heatmaps
+for (run_num in 1:8) {
+  # subset seq data
+  seqs_counts_subset <- seqs_counts[seqs_counts$run_name == run_num,]
+  # remove run tags
+  seqs_counts_subset[c("run", "ID")] <- do.call(rbind, strsplit(seqs_counts_subset$sequence_ID, "_"))
+  # add sequence top 10 ID
+  seqs_counts_subset$ID <- ID_data
+  # set round plot title
+  run_title <- paste("Round", run_num)
+  # set run indexes for plotting
+  run_start <- 0.5 + (run_num - 1)
+  run_end <- 1.5 + (run_num - 1)
+  # create heatmap of log counts
+  RPM_heatmap_subset <- ggplot(data = seqs_counts_subset, aes(counts_run_name, ID, fill= log_rel_freq)) + 
+    theme_classic(base_size = 16) +
+    geom_tile(colour = "black") +
+    ggtitle(run_title) +
+    theme(plot.title = element_text(hjust = 0.5)) +
+    ylab("Sequence") +
+    xlab("Round") +
+    scale_fill_gradient2(name = "Log RPM",
+                         low = "#F0E442",
+                         mid = safe_colors[7],
+                         high = safe_colors[5],
+                         midpoint = mid_log_counts,
+                         na.value = "white") +
+    coord_fixed() +
+    annotate("rect", xmin = run_start, xmax = run_end, ymin = 0.5, ymax = 10.5, 
+             colour = safe_colors[2], fill = "transparent", linewidth = 1.25)
+  # save the plot
+  exportFile <- paste(out_dir, "/r", run_num, "_top10_sequence_log_RPM.png", sep = "")
+  png(exportFile, units="in", width=10, height=5, res=300)
+  print(RPM_heatmap_subset)
+  dev.off()
+  # add the log counts heatmap to the plot list
+  RPM_heatmap_list[[run_num]] <- RPM_heatmap_subset
+}
+
+# combine heatmaps with the log RPM for each of the top 10 sequences per round
+grid_log_RPM_plot <- plot_grid(plotlist=RPM_heatmap_list,  ncol = 4, align = 'v')
+# save the plot
+exportFile <- paste(out_dir, "/top10_sequence_log_RPM.png", sep = "")
+png(exportFile, units="in", width=20, height=10, res=300)
+print(grid_log_RPM_plot + theme_classic(base_size = 14))
+dev.off()
+
+# replace NAs with 0s
+seqs_counts$log_rel_freq[is.na(seqs_counts$log_rel_freq)] <- 0
 
 # export plotting data
 write.csv(seqs_counts, file = paste(out_dir, "/top10_sequence_counts.csv", sep = ""), row.names = FALSE, quote = FALSE)
@@ -268,16 +336,6 @@ seqs_counts_ranked$rank_ID <- as.factor(seqs_counts_ranked$rank_ID)
 seqs_counts_ranked$rank_ID <- factor(seqs_counts_ranked$rank_ID, levels = levels(seqs_counts_ranked$rank_ID)[rev(c(1, 12:19, 2:11))])
 #levels(seqs_counts_ranked$rank_ID)
 
-# calculate percent abundance
-quality <- c(1039660, 1067585, 1033048, 866423, 981844, 916485, 582260, 889374)
-seqs_counts_ranked$read_abun <- rep("NA", nrow(seqs_counts_ranked))
-# loop over each run
-for (run_num in 1:8) {
-  # add read abundances
-  seqs_counts_ranked[seqs_counts_ranked$counts_run_name == run_num, "read_abun"] <- 100*seqs_counts_ranked[seqs_counts_ranked$counts_run_name == run_num, "counts"]/quality[run_num]
-}
-seqs_counts_ranked$read_abun <- as.numeric(seqs_counts_ranked$read_abun)
-
 # create heatmap of read abundances
 #counts_heatmap_ranked <- ggplot(data = seqs_counts_ranked, aes(counts_run_name, rank_ID, fill= read_abun)) + 
   #theme_classic(base_size = 16) +
@@ -297,12 +355,48 @@ seqs_counts_ranked$read_abun <- as.numeric(seqs_counts_ranked$read_abun)
   #coord_fixed()
 
 # create line plot of non-fam ranked seqs read abundances
+counts_plot_ranked <- ggplot(data=seqs_counts_ranked, aes(x=as.character(counts_run_name), y=read_abun, group=rank_ID, color=rank_color))+
+  geom_line(size = 1.25) +
+  geom_point(size = 2.25) +
+  geom_point() +
+  theme_classic(base_size = 16) +
+  scale_color_identity(name = "Seq ID", labels = seqs_counts_ranked$rank_ID, breaks = seqs_counts_ranked$rank_color, guide = "legend") +
+  #scale_y_continuous(limits=c(0, 4), breaks=seq(0, 4, 1)) +#, labels = function(x) paste0(x, "%")) +
+  guides(y = guide_axis(cap = "upper"), x = guide_axis(cap = "upper")) +
+  ylab("Percent Abundance") +
+  xlab("Round")
+# save the plot
+exportFile <- paste(out_dir, "/ranked_sequences_percent_abundances.png", sep = "")
+png(exportFile, units="in", width=5, height=4, res=300)
+print(counts_plot_ranked)
+dev.off()
+
+# create line plot of non-fam ranked seqs log10 RPM
+log_plot_ranked <- ggplot(data=seqs_counts_ranked, aes(x=as.character(counts_run_name), y=log_rel_freq, group=rank_ID, color=rank_color))+
+  geom_line(size = 1.25) +
+  geom_point(size = 2.25) +
+  geom_point() +
+  theme_classic(base_size = 16) +
+  scale_color_identity(name = "Seq ID", labels = seqs_counts_ranked$rank_ID, breaks = seqs_counts_ranked$rank_color, guide = "legend") +
+  scale_y_continuous(limits=c(0, 6), breaks=seq(0, 6, 1)) +#, labels = function(x) paste0(x, "%")) +
+  guides(y = guide_axis(cap = "upper"), x = guide_axis(cap = "upper"), color = guide_legend(ncol = 2)) +
+  ylab("Log RPM") +
+  xlab("Round")
+# save the plot
+exportFile <- paste(out_dir, "/ranked_sequences_log_RPM.png", sep = "")
+png(exportFile, units="in", width=7, height=4, res=300)
+print(log_plot_ranked)
+dev.off()
+
+# subset to top sequences
 seqs_counts_ranked_subset <- seqs_counts_ranked[seqs_counts_ranked$rank_ID %in% c(seq_names[5], seq_names[6], seq_names[8], seq_names[10], seq_names[12], seq_names[13], seq_names[14], seq_names[16], seq_names[17], seq_names[19]),]
 #sequence_ranks_subset <- sequence_ranks[sequence_ranks$rank_ID %in% c(5, 6, 8, 10, 12, 13, 14, 16, 17, 19),]
 # loop over each ranked sequence
 #for (rank_num in 1:nrow(sequence_ranks_subset)) {
 #  seqs_counts_ranked_subset[seqs_counts_ranked_subset$sequence == sequence_ranks_subset$sequence[rank_num], "rank_color"] <- safe_colors[rank_num]
 #}
+
+# create line plot of non-fam ranked seqs read abundances
 counts_plot_ranked_subset <- ggplot(data=seqs_counts_ranked_subset, aes(x=as.character(counts_run_name), y=read_abun, group=rank_ID, color=rank_color))+
   geom_line(size = 1.25) +
   geom_point(size = 2.25) +
@@ -317,6 +411,23 @@ counts_plot_ranked_subset <- ggplot(data=seqs_counts_ranked_subset, aes(x=as.cha
 exportFile <- paste(out_dir, "/ranked_sequences_non_family_percent_abundances.png", sep = "")
 png(exportFile, units="in", width=5, height=4, res=300)
 print(counts_plot_ranked_subset)
+dev.off()
+
+# create line plot of non-fam ranked seqs log10 RPM
+log_plot_ranked_subset <- ggplot(data=seqs_counts_ranked_subset, aes(x=as.character(counts_run_name), y=log_rel_freq, group=rank_ID, color=rank_color))+
+  geom_line(size = 1.25) +
+  geom_point(size = 2.25) +
+  geom_point() +
+  theme_classic(base_size = 16) +
+  scale_color_identity(name = "Seq ID", labels = seqs_counts_ranked_subset$rank_ID, breaks = seqs_counts_ranked_subset$rank_color, guide = "legend") +
+  scale_y_continuous(limits=c(0, 5), breaks=seq(0, 5, 1)) +#, labels = function(x) paste0(x, "%")) +
+  guides(y = guide_axis(cap = "upper"), x = guide_axis(cap = "upper")) +
+  ylab("Log RPM") +
+  xlab("Round")
+# save the plot
+exportFile <- paste(out_dir, "/ranked_sequences_non_family_log_RPM.png", sep = "")
+png(exportFile, units="in", width=5, height=4, res=300)
+print(log_plot_ranked_subset)
 dev.off()
 
 # add ranks

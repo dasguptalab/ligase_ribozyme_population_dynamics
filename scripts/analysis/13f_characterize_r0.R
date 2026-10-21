@@ -21,13 +21,13 @@ safe_colors <- c(carto_pal(name="Safe"), palette.colors(palette = "Okabe-Ito"))
 num_rounds <- 1
 
 # set outputs directory
-out_dir <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/tables_and_figures/overhang_conservation_t0_run1"
-#out_dir <- args[1]
+#out_dir <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/tables_and_figures/overhang_conservation_t0_run1"
+out_dir <- args[1]
 dir.create(out_dir, showWarnings = FALSE)
 
 # read in complement data
-seqsFile <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/13e_conservation_r0_run1/overhang_data_wobble.csv"
-#seqsFile <- args[2]
+#seqsFile <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/13e_conservation_r0_run1/overhang_data_wobble.csv"
+seqsFile <- args[2]
 complement_data <- read.csv(seqsFile)
 
 # replace NAs with zeros

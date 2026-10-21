@@ -280,207 +280,207 @@ data_length_5plus <- (max_regions_5plus+1)*num_rounds
 region_data <- data.frame(
   run_name = rep(seq(min_rounds, num_rounds), (max_regions)),
   num_regions = c(rep(seq(min_regions, max_regions), each = num_rounds)),
-  freq_regions = rep(NA, data_length),
-  prop_regions = rep(NA, data_length),
-  region_color = rep(NA, data_length) 
+  counts = rep(0, data_length),
+  rel_freq = rep(0, data_length),
+  region_color = rep(0, data_length) 
 )
 region_data_gapped <- data.frame(
   run_name = rep(seq(min_rounds, num_rounds), (max_regions_gapped+1)),
   num_regions = c(rep(seq(min_regions_gapped, max_regions_gapped), each = num_rounds)),
-  freq_regions = rep(NA, data_length_gapped),
-  prop_regions = rep(NA, data_length_gapped),
-  region_color = rep(NA, data_length_gapped) 
+  counts = rep(0, data_length_gapped),
+  rel_freq = rep(0, data_length_gapped),
+  region_color = rep(0, data_length_gapped) 
 )
 region_data_not_gapped <- data.frame(
   run_name = rep(seq(min_rounds, num_rounds), (max_regions_not_gapped+1)),
   num_regions = c(rep(seq(min_regions_not_gapped, max_regions_not_gapped), each = num_rounds)),
-  freq_regions = rep(NA, data_length_not_gapped),
-  prop_regions = rep(NA, data_length_not_gapped),
-  region_color = rep(NA, data_length_not_gapped) 
+  counts = rep(0, data_length_not_gapped),
+  rel_freq = rep(0, data_length_not_gapped),
+  region_color = rep(0, data_length_not_gapped) 
 )
 region_data_3 <- data.frame(
   run_name = rep(seq(min_rounds, num_rounds), (max_regions_3+1)),
   num_regions = c(rep(seq(min_regions_3, max_regions_3), each = num_rounds)),
-  freq_regions = rep(NA, data_length_3),
-  prop_regions = rep(NA, data_length_3),
-  region_color = rep(NA, data_length_3) 
+  counts = rep(0, data_length_3),
+  rel_freq = rep(0, data_length_3),
+  region_color = rep(0, data_length_3) 
 )
 region_data_4 <- data.frame(
   run_name = rep(seq(min_rounds, num_rounds), (max_regions_4)+1),
   num_regions = c(rep(seq(min_regions_4, max_regions_4), each = num_rounds)),
-  freq_regions = rep(NA, data_length_4),
-  prop_regions = rep(NA, data_length_4),
-  region_color = rep(NA, data_length_4) 
+  counts = rep(0, data_length_4),
+  rel_freq = rep(0, data_length_4),
+  region_color = rep(0, data_length_4) 
 )
 region_data_under5 <- data.frame(
   run_name = rep(seq(min_rounds, num_rounds), (max_regions_under5+1)),
   num_regions = c(rep(seq(min_regions_under5, max_regions_under5), each = num_rounds)),
-  freq_regions = rep(NA, data_length_under5),
-  prop_regions = rep(NA, data_length_under5),
-  region_color = rep(NA, data_length_under5) 
+  counts = rep(0, data_length_under5),
+  rel_freq = rep(0, data_length_under5),
+  region_color = rep(0, data_length_under5) 
 )
 region_data_5 <- data.frame(
   run_name = rep(seq(min_rounds, num_rounds), (max_regions_5+1)),
   num_regions = c(rep(seq(min_regions_5, max_regions_5), each = num_rounds)),
-  freq_regions = rep(NA, data_length_5),
-  prop_regions = rep(NA, data_length_5),
-  region_color = rep(NA, data_length_5) 
+  counts = rep(0, data_length_5),
+  rel_freq = rep(0, data_length_5),
+  region_color = rep(0, data_length_5) 
 )
 region_data_6 <- data.frame(
   run_name = rep(seq(min_rounds, num_rounds), (max_regions_6+1)),
   num_regions = c(rep(seq(min_regions_6, max_regions_6), each = num_rounds)),
-  freq_regions = rep(NA, data_length_6),
-  prop_regions = rep(NA, data_length_6),
-  region_color = rep(NA, data_length_6) 
+  counts = rep(0, data_length_6),
+  rel_freq = rep(0, data_length_6),
+  region_color = rep(0, data_length_6) 
 )
 region_data_7 <- data.frame(
   run_name = rep(seq(min_rounds, num_rounds), (max_regions_7+1)),
   num_regions = c(rep(seq(min_regions_7, max_regions_7), each = num_rounds)),
-  freq_regions = rep(NA, data_length_7),
-  prop_regions = rep(NA, data_length_7),
-  region_color = rep(NA, data_length_7) 
+  counts = rep(0, data_length_7),
+  rel_freq = rep(0, data_length_7),
+  region_color = rep(0, data_length_7) 
 )
 region_data_8 <- data.frame(
   run_name = rep(seq(min_rounds, num_rounds), (max_regions_8+1)),
   num_regions = c(rep(seq(min_regions_8, max_regions_8), each = num_rounds)),
-  freq_regions = rep(NA, data_length_8),
-  prop_regions = rep(NA, data_length_8),
-  region_color = rep(NA, data_length_8) 
+  counts = rep(0, data_length_8),
+  rel_freq = rep(0, data_length_8),
+  region_color = rep(0, data_length_8) 
 )
 region_data_4plus <- data.frame(
   run_name = rep(seq(min_rounds, num_rounds), (max_regions_4plus+1)),
   num_regions = c(rep(seq(min_regions_4plus, max_regions_4plus), each = num_rounds)),
-  freq_regions = rep(NA, data_length_4plus),
-  prop_regions = rep(NA, data_length_4plus),
-  region_color = rep(NA, data_length_4plus) 
+  counts = rep(0, data_length_4plus),
+  rel_freq = rep(0, data_length_4plus),
+  region_color = rep(0, data_length_4plus) 
 )
 region_data_5plus <- data.frame(
   run_name = rep(seq(min_rounds, num_rounds), (max_regions_5plus+1)),
   num_regions = c(rep(seq(min_regions_5plus, max_regions_5plus), each = num_rounds)),
-  freq_regions = rep(NA, data_length_5plus),
-  prop_regions = rep(NA, data_length_5plus),
-  region_color = rep(NA, data_length_5plus) 
+  counts = rep(0, data_length_5plus),
+  rel_freq = rep(0, data_length_5plus),
+  region_color = rep(0, data_length_5plus) 
 )
 
 # loop over each round
 for (round_num in min_rounds:num_rounds) {
   # loop over each number of regions
   for (region_num in min_regions:max_regions) {
-    region_data[region_data$run_name == round_num & region_data$num_regions == region_num, "freq_regions"] <- unname(table(complement_data[complement_data$run_name == round_num, "num_regions"])[as.character(region_num)])
+    region_data[region_data$run_name == round_num & region_data$num_regions == region_num, "counts"] <- sum(complement_data[complement_data$run_name == round_num & complement_data$num_regions == region_num,"counts"])
     if (round_num == 0) {
-      region_data[region_data$run_name == round_num & region_data$num_regions == region_num, "prop_regions"] <- region_data[region_data$run_name == round_num & region_data$num_regions == region_num, "freq_regions"]/num_t0
+      region_data[region_data$run_name == round_num & region_data$num_regions == region_num, "rel_freq"] <- region_data[region_data$run_name == round_num & region_data$num_regions == region_num, "counts"]/num_t0
     }else{
-      region_data[region_data$run_name == round_num & region_data$num_regions == region_num, "prop_regions"] <- region_data[region_data$run_name == round_num & region_data$num_regions == region_num, "freq_regions"]/nrow(complement_data[complement_data$run_name == round_num,])
+      region_data[region_data$run_name == round_num & region_data$num_regions == region_num, "rel_freq"] <- region_data[region_data$run_name == round_num & region_data$num_regions == region_num, "counts"]/quality[round_num]*1000000
     }
     region_data[region_data$run_name == round_num & region_data$num_regions == region_num, "region_color"] <- c(safe_colors[6], "#D55E00", "#0072B2", "#CC79A7", "#F0E442", "#009E73", "#56B4E9", safe_colors[5])[region_num]
   }
   # loop over each number of gapped regions
   for (region_num in min_regions_gapped:max_regions_gapped) {
-    region_data_gapped[region_data_gapped$run_name == round_num & region_data_gapped$num_regions == region_num, "freq_regions"] <- unname(table(complement_data[complement_data$run_name == round_num, "num_regions_gapped"])[as.character(region_num)])
+    region_data_gapped[region_data_gapped$run_name == round_num & region_data_gapped$num_regions == region_num, "counts"] <- sum(complement_data[complement_data$run_name == round_num & complement_data$num_regions_gapped == region_num,"counts"])
     if (round_num == 0) {
-      region_data_gapped[region_data_gapped$run_name == round_num & region_data_gapped$num_regions == region_num, "prop_regions"] <- region_data_gapped[region_data_gapped$run_name == round_num & region_data_gapped$num_regions == region_num, "freq_regions"]/num_t0
+      region_data_gapped[region_data_gapped$run_name == round_num & region_data_gapped$num_regions == region_num, "rel_freq"] <- region_data_gapped[region_data_gapped$run_name == round_num & region_data_gapped$num_regions == region_num, "counts"]/num_t0
     }else{
-      region_data_gapped[region_data_gapped$run_name == round_num & region_data_gapped$num_regions == region_num, "prop_regions"] <- region_data_gapped[region_data_gapped$run_name == round_num & region_data_gapped$num_regions == region_num, "freq_regions"]/nrow(complement_data[complement_data$run_name == round_num,])
+      region_data_gapped[region_data_gapped$run_name == round_num & region_data_gapped$num_regions == region_num, "rel_freq"] <- region_data_gapped[region_data_gapped$run_name == round_num & region_data_gapped$num_regions == region_num, "counts"]/quality[round_num]*1000000
     }
     region_data_gapped[region_data_gapped$run_name == round_num & region_data_gapped$num_regions == region_num, "region_color"] <- c(safe_colors[6], "#D55E00", "#0072B2", "#CC79A7", "#F0E442", "#009E73", "#56B4E9", safe_colors[5])[region_num+1]
   }
   # loop over each number of not gapped regions
   for (region_num in min_regions_not_gapped:max_regions_not_gapped) {
-    region_data_not_gapped[region_data_not_gapped$run_name == round_num & region_data_not_gapped$num_regions == region_num, "freq_regions"] <- unname(table(complement_data[complement_data$run_name == round_num, "num_regions_not_gapped"])[as.character(region_num)])
+    region_data_not_gapped[region_data_not_gapped$run_name == round_num & region_data_not_gapped$num_regions == region_num, "counts"] <- sum(complement_data[complement_data$run_name == round_num & complement_data$num_regions_not_gapped == region_num,"counts"])
     if (round_num == 0) {
-      region_data_not_gapped[region_data_not_gapped$run_name == round_num & region_data_not_gapped$num_regions == region_num, "prop_regions"] <- region_data_not_gapped[region_data_not_gapped$run_name == round_num & region_data_not_gapped$num_regions == region_num, "freq_regions"]/num_t0
+      region_data_not_gapped[region_data_not_gapped$run_name == round_num & region_data_not_gapped$num_regions == region_num, "rel_freq"] <- region_data_not_gapped[region_data_not_gapped$run_name == round_num & region_data_not_gapped$num_regions == region_num, "counts"]/num_t0
     }else{
-      region_data_not_gapped[region_data_not_gapped$run_name == round_num & region_data_not_gapped$num_regions == region_num, "prop_regions"] <- region_data_not_gapped[region_data_not_gapped$run_name == round_num & region_data_not_gapped$num_regions == region_num, "freq_regions"]/nrow(complement_data[complement_data$run_name == round_num,])
+      region_data_not_gapped[region_data_not_gapped$run_name == round_num & region_data_not_gapped$num_regions == region_num, "rel_freq"] <- region_data_not_gapped[region_data_not_gapped$run_name == round_num & region_data_not_gapped$num_regions == region_num, "counts"]/quality[round_num]*1000000
     }
     region_data_not_gapped[region_data_not_gapped$run_name == round_num & region_data_not_gapped$num_regions == region_num, "region_color"] <- c(safe_colors[6], "#D55E00", "#0072B2", "#CC79A7", "#F0E442", "#009E73", "#56B4E9", safe_colors[5])[region_num+1]
   }
   # loop over each number of regions with 3 base complementarity
   for (region_num in min_regions_3:max_regions_3) {
-    region_data_3[region_data_3$run_name == round_num & region_data_3$num_regions == region_num, "freq_regions"] <- unname(table(complement_data[complement_data$run_name == round_num, "num_regions_3"])[as.character(region_num)])
+    region_data_3[region_data_3$run_name == round_num & region_data_3$num_regions == region_num, "counts"] <- sum(complement_data[complement_data$run_name == round_num & complement_data$num_regions_3 == region_num,"counts"])
     if (round_num == 0) {
-      region_data_3[region_data_3$run_name == round_num & region_data_3$num_regions == region_num, "prop_regions"] <- region_data_3[region_data_3$run_name == round_num & region_data_3$num_regions == region_num, "freq_regions"]/num_t0
+      region_data_3[region_data_3$run_name == round_num & region_data_3$num_regions == region_num, "rel_freq"] <- region_data_3[region_data_3$run_name == round_num & region_data_3$num_regions == region_num, "counts"]/num_t0
     }else{
-      region_data_3[region_data_3$run_name == round_num & region_data_3$num_regions == region_num, "prop_regions"] <- region_data_3[region_data_3$run_name == round_num & region_data_3$num_regions == region_num, "freq_regions"]/nrow(complement_data[complement_data$run_name == round_num,])
+      region_data_3[region_data_3$run_name == round_num & region_data_3$num_regions == region_num, "rel_freq"] <- region_data_3[region_data_3$run_name == round_num & region_data_3$num_regions == region_num, "counts"]/quality[round_num]*1000000
     }
     region_data_3[region_data_3$run_name == round_num & region_data_3$num_regions == region_num, "region_color"] <- c(safe_colors[6], "#D55E00", "#0072B2", "#CC79A7", "#F0E442", "#009E73", "#56B4E9", safe_colors[5])[region_num+1]
   }
   # loop over each number of regions with 4 base complementarity
   for (region_num in min_regions_4:max_regions_4) {
-    region_data_4[region_data_4$run_name == round_num & region_data_4$num_regions == region_num, "freq_regions"] <- unname(table(complement_data[complement_data$run_name == round_num, "num_regions_4"])[as.character(region_num)])
+    region_data_4[region_data_4$run_name == round_num & region_data_4$num_regions == region_num, "counts"] <- sum(complement_data[complement_data$run_name == round_num & complement_data$num_regions_4 == region_num,"counts"])
     if (round_num == 0) {
-      region_data_4[region_data_4$run_name == round_num & region_data_4$num_regions == region_num, "prop_regions"] <- region_data_4[region_data_4$run_name == round_num & region_data_4$num_regions == region_num, "freq_regions"]/num_t0
+      region_data_4[region_data_4$run_name == round_num & region_data_4$num_regions == region_num, "rel_freq"] <- region_data_4[region_data_4$run_name == round_num & region_data_4$num_regions == region_num, "counts"]/num_t0
     }else{
-      region_data_4[region_data_4$run_name == round_num & region_data_4$num_regions == region_num, "prop_regions"] <- region_data_4[region_data_4$run_name == round_num & region_data_4$num_regions == region_num, "freq_regions"]/nrow(complement_data[complement_data$run_name == round_num,])
+      region_data_4[region_data_4$run_name == round_num & region_data_4$num_regions == region_num, "rel_freq"] <- region_data_4[region_data_4$run_name == round_num & region_data_4$num_regions == region_num, "counts"]/quality[round_num]*1000000
     }
     region_data_4[region_data_4$run_name == round_num & region_data_4$num_regions == region_num, "region_color"] <- c(safe_colors[6], "#D55E00", "#0072B2", "#CC79A7", "#F0E442", "#009E73", "#56B4E9", safe_colors[5])[region_num+1]
   }
   # loop over each number of regions with under 5 bases complementarity
   for (region_num in min_regions_under5:max_regions_under5) {
-    region_data_under5[region_data_under5$run_name == round_num & region_data_under5$num_regions == region_num, "freq_regions"] <- unname(table(complement_data[complement_data$run_name == round_num, "num_regions_under5"])[as.character(region_num)])
+    region_data_under5[region_data_under5$run_name == round_num & region_data_under5$num_regions == region_num, "counts"] <- sum(complement_data[complement_data$run_name == round_num & complement_data$num_regions_under5 == region_num,"counts"])
     if (round_num == 0) {
-      region_data_under5[region_data_under5$run_name == round_num & region_data_under5$num_regions == region_num, "prop_regions"] <- region_data_under5[region_data_under5$run_name == round_num & region_data_under5$num_regions == region_num, "freq_regions"]/num_t0
+      region_data_under5[region_data_under5$run_name == round_num & region_data_under5$num_regions == region_num, "rel_freq"] <- region_data_under5[region_data_under5$run_name == round_num & region_data_under5$num_regions == region_num, "counts"]/num_t0
     }else{
-      region_data_under5[region_data_under5$run_name == round_num & region_data_under5$num_regions == region_num, "prop_regions"] <- region_data_under5[region_data_under5$run_name == round_num & region_data_under5$num_regions == region_num, "freq_regions"]/nrow(complement_data[complement_data$run_name == round_num,])
+      region_data_under5[region_data_under5$run_name == round_num & region_data_under5$num_regions == region_num, "rel_freq"] <- region_data_under5[region_data_under5$run_name == round_num & region_data_under5$num_regions == region_num, "counts"]/quality[round_num]*1000000
     }
     region_data_under5[region_data_under5$run_name == round_num & region_data_under5$num_regions == region_num, "region_color"] <- c(safe_colors[6], "#D55E00", "#0072B2", "#CC79A7", "#F0E442", "#009E73", "#56B4E9", safe_colors[5])[region_num+1]
   }
   # loop over each number of regions with 5 base complementarity
   for (region_num in min_regions_5:max_regions_5) {
-    region_data_5[region_data_5$run_name == round_num & region_data_5$num_regions == region_num, "freq_regions"] <- unname(table(complement_data[complement_data$run_name == round_num, "num_regions_5"])[as.character(region_num)])
+    region_data_5[region_data_5$run_name == round_num & region_data_5$num_regions == region_num, "counts"] <- sum(complement_data[complement_data$run_name == round_num & complement_data$num_regions_5 == region_num,"counts"])
     if (round_num == 0) {
-      region_data_5[region_data_5$run_name == round_num & region_data_5$num_regions == region_num, "prop_regions"] <- region_data_5[region_data_5$run_name == round_num & region_data_5$num_regions == region_num, "freq_regions"]/num_t0
+      region_data_5[region_data_5$run_name == round_num & region_data_5$num_regions == region_num, "rel_freq"] <- region_data_5[region_data_5$run_name == round_num & region_data_5$num_regions == region_num, "counts"]/num_t0
     }else{
-      region_data_5[region_data_5$run_name == round_num & region_data_5$num_regions == region_num, "prop_regions"] <- region_data_5[region_data_5$run_name == round_num & region_data_5$num_regions == region_num, "freq_regions"]/nrow(complement_data[complement_data$run_name == round_num,])
+      region_data_5[region_data_5$run_name == round_num & region_data_5$num_regions == region_num, "rel_freq"] <- region_data_5[region_data_5$run_name == round_num & region_data_5$num_regions == region_num, "counts"]/quality[round_num]*1000000
     }
     region_data_5[region_data_5$run_name == round_num & region_data_5$num_regions == region_num, "region_color"] <- c(safe_colors[6], "#D55E00", "#0072B2", "#CC79A7", "#F0E442", "#009E73", "#56B4E9", safe_colors[5])[region_num+1]
   }
   # loop over each number of regions with 6 base complementarity
   for (region_num in min_regions_6:max_regions_6) {
-    region_data_6[region_data_6$run_name == round_num & region_data_6$num_regions == region_num, "freq_regions"] <- unname(table(complement_data[complement_data$run_name == round_num, "num_regions_6"])[as.character(region_num)])
+    region_data_6[region_data_6$run_name == round_num & region_data_6$num_regions == region_num, "counts"] <- sum(complement_data[complement_data$run_name == round_num & complement_data$num_regions_6 == region_num,"counts"])
     if (round_num == 0) {
-      region_data_6[region_data_6$run_name == round_num & region_data_6$num_regions == region_num, "prop_regions"] <- region_data_6[region_data_6$run_name == round_num & region_data_6$num_regions == region_num, "freq_regions"]/num_t0
+      region_data_6[region_data_6$run_name == round_num & region_data_6$num_regions == region_num, "rel_freq"] <- region_data_6[region_data_6$run_name == round_num & region_data_6$num_regions == region_num, "counts"]/num_t0
     }else{
-      region_data_6[region_data_6$run_name == round_num & region_data_6$num_regions == region_num, "prop_regions"] <- region_data_6[region_data_6$run_name == round_num & region_data_6$num_regions == region_num, "freq_regions"]/nrow(complement_data[complement_data$run_name == round_num,])
+      region_data_6[region_data_6$run_name == round_num & region_data_6$num_regions == region_num, "rel_freq"] <- region_data_6[region_data_6$run_name == round_num & region_data_6$num_regions == region_num, "counts"]/quality[round_num]*1000000
     }
     region_data_6[region_data_6$run_name == round_num & region_data_6$num_regions == region_num, "region_color"] <- c(safe_colors[6], "#D55E00", "#0072B2", "#CC79A7", "#F0E442", "#009E73", "#56B4E9", safe_colors[5])[region_num+1]
   }
   # loop over each number of regions with 7 base complementarity
   for (region_num in min_regions_7:max_regions_7) {
-    region_data_7[region_data_7$run_name == round_num & region_data_7$num_regions == region_num, "freq_regions"] <- unname(table(complement_data[complement_data$run_name == round_num, "num_regions_7"])[as.character(region_num)])
+    region_data_7[region_data_7$run_name == round_num & region_data_7$num_regions == region_num, "counts"] <- sum(complement_data[complement_data$run_name == round_num & complement_data$num_regions_7 == region_num,"counts"])
     if (round_num == 0) {
-      region_data_7[region_data_7$run_name == round_num & region_data_7$num_regions == region_num, "prop_regions"] <- region_data_7[region_data_7$run_name == round_num & region_data_7$num_regions == region_num, "freq_regions"]/num_t0
+      region_data_7[region_data_7$run_name == round_num & region_data_7$num_regions == region_num, "rel_freq"] <- region_data_7[region_data_7$run_name == round_num & region_data_7$num_regions == region_num, "counts"]/num_t0
     }else{
-      region_data_7[region_data_7$run_name == round_num & region_data_7$num_regions == region_num, "prop_regions"] <- region_data_7[region_data_7$run_name == round_num & region_data_7$num_regions == region_num, "freq_regions"]/nrow(complement_data[complement_data$run_name == round_num,])
+      region_data_7[region_data_7$run_name == round_num & region_data_7$num_regions == region_num, "rel_freq"] <- region_data_7[region_data_7$run_name == round_num & region_data_7$num_regions == region_num, "counts"]/quality[round_num]*1000000
     }
     region_data_7[region_data_7$run_name == round_num & region_data_7$num_regions == region_num, "region_color"] <- c(safe_colors[6], "#D55E00", "#0072B2", "#CC79A7", "#F0E442", "#009E73", "#56B4E9", safe_colors[5])[region_num+1]
   }
   # loop over each number of regions with 8 base complementarity
   for (region_num in min_regions_8:max_regions_8) {
-    region_data_8[region_data_8$run_name == round_num & region_data_8$num_regions == region_num, "freq_regions"] <- unname(table(complement_data[complement_data$run_name == round_num, "num_regions_8"])[as.character(region_num)])
+    region_data_8[region_data_8$run_name == round_num & region_data_8$num_regions == region_num, "counts"] <- sum(complement_data[complement_data$run_name == round_num & complement_data$num_regions_8 == region_num,"counts"])
     if (round_num == 0) {
-      region_data_8[region_data_8$run_name == round_num & region_data_8$num_regions == region_num, "prop_regions"] <- region_data_8[region_data_8$run_name == round_num & region_data_8$num_regions == region_num, "freq_regions"]/num_t0
+      region_data_8[region_data_8$run_name == round_num & region_data_8$num_regions == region_num, "rel_freq"] <- region_data_8[region_data_8$run_name == round_num & region_data_8$num_regions == region_num, "counts"]/num_t0
     }else{
-      region_data_8[region_data_8$run_name == round_num & region_data_8$num_regions == region_num, "prop_regions"] <- region_data_8[region_data_8$run_name == round_num & region_data_8$num_regions == region_num, "freq_regions"]/nrow(complement_data[complement_data$run_name == round_num,])
+      region_data_8[region_data_8$run_name == round_num & region_data_8$num_regions == region_num, "rel_freq"] <- region_data_8[region_data_8$run_name == round_num & region_data_8$num_regions == region_num, "counts"]/quality[round_num]*1000000
     }
     region_data_8[region_data_8$run_name == round_num & region_data_8$num_regions == region_num, "region_color"] <- c(safe_colors[6], "#D55E00", "#0072B2", "#CC79A7", "#F0E442", "#009E73", "#56B4E9", safe_colors[5])[region_num+1]
   }
   # loop over each number of regions with 4 plus bases complementarity
   for (region_num in min_regions_4plus:max_regions_4plus) {
-    region_data_4plus[region_data_4plus$run_name == round_num & region_data_4plus$num_regions == region_num, "freq_regions"] <- unname(table(complement_data[complement_data$run_name == round_num, "num_regions_4plus"])[as.character(region_num)])
+    region_data_4plus[region_data_4plus$run_name == round_num & region_data_4plus$num_regions == region_num, "counts"] <- sum(complement_data[complement_data$run_name == round_num & complement_data$num_regions_4plus == region_num,"counts"])
     if (round_num == 0) {
-      region_data_4plus[region_data_4plus$run_name == round_num & region_data_4plus$num_regions == region_num, "prop_regions"] <- region_data_4plus[region_data_4plus$run_name == round_num & region_data_4plus$num_regions == region_num, "freq_regions"]/num_t0
+      region_data_4plus[region_data_4plus$run_name == round_num & region_data_4plus$num_regions == region_num, "rel_freq"] <- region_data_4plus[region_data_4plus$run_name == round_num & region_data_4plus$num_regions == region_num, "counts"]/num_t0
     }else{
-      region_data_4plus[region_data_4plus$run_name == round_num & region_data_4plus$num_regions == region_num, "prop_regions"] <- region_data_4plus[region_data_4plus$run_name == round_num & region_data_4plus$num_regions == region_num, "freq_regions"]/nrow(complement_data[complement_data$run_name == round_num,])
+      region_data_4plus[region_data_4plus$run_name == round_num & region_data_4plus$num_regions == region_num, "rel_freq"] <- region_data_4plus[region_data_4plus$run_name == round_num & region_data_4plus$num_regions == region_num, "counts"]/quality[round_num]*1000000
     }
     region_data_4plus[region_data_4plus$run_name == round_num & region_data_4plus$num_regions == region_num, "region_color"] <- c(safe_colors[6], "#D55E00", "#0072B2", "#CC79A7", "#F0E442", "#009E73", "#56B4E9", safe_colors[5])[region_num+1]
   }
   # loop over each number of regions with 5 plus bases complementarity
   for (region_num in min_regions_5plus:max_regions_5plus) {
-    region_data_5plus[region_data_5plus$run_name == round_num & region_data_5plus$num_regions == region_num, "freq_regions"] <- unname(table(complement_data[complement_data$run_name == round_num, "num_regions_5plus"])[as.character(region_num)])
+    region_data_5plus[region_data_5plus$run_name == round_num & region_data_5plus$num_regions == region_num, "counts"] <- sum(complement_data[complement_data$run_name == round_num & complement_data$num_regions_5plus == region_num,"counts"])
     if (round_num == 0) {
-      region_data_5plus[region_data_5plus$run_name == round_num & region_data_5plus$num_regions == region_num, "prop_regions"] <- region_data_5plus[region_data_5plus$run_name == round_num & region_data_5plus$num_regions == region_num, "freq_regions"]/num_t0
+      region_data_5plus[region_data_5plus$run_name == round_num & region_data_5plus$num_regions == region_num, "rel_freq"] <- region_data_5plus[region_data_5plus$run_name == round_num & region_data_5plus$num_regions == region_num, "counts"]/num_t0
     }else{
-      region_data_5plus[region_data_5plus$run_name == round_num & region_data_5plus$num_regions == region_num, "prop_regions"] <- region_data_5plus[region_data_5plus$run_name == round_num & region_data_5plus$num_regions == region_num, "freq_regions"]/nrow(complement_data[complement_data$run_name == round_num,])
+      region_data_5plus[region_data_5plus$run_name == round_num & region_data_5plus$num_regions == region_num, "rel_freq"] <- region_data_5plus[region_data_5plus$run_name == round_num & region_data_5plus$num_regions == region_num, "counts"]/quality[round_num]*1000000
     }
     region_data_5plus[region_data_5plus$run_name == round_num & region_data_5plus$num_regions == region_num, "region_color"] <- c(safe_colors[6], "#D55E00", "#0072B2", "#CC79A7", "#F0E442", "#009E73", "#56B4E9", safe_colors[5])[region_num+1]
   }
@@ -495,61 +495,33 @@ for (round_num in min_rounds:num_rounds) {
 #unname(table(complement_data[complement_data$run_name == round_num, "num_regions"])[as.character(region_num)])
 #unname(table(complement_data[complement_data$run_name == round_num, "num_regions_3"])[as.character(region_num)])
 #unname(table(complement_data[complement_data$run_name == round_num, "num_regions_4plus"])[as.character(region_num)])
-#region_data[region_data$num_regions == region_num & region_data$run_name == round_num, "freq_regions"]
-#region_data_3[region_data_3$num_regions == region_num & region_data_3$run_name == round_num, "freq_regions"]
-#region_data_4plus[region_data_4plus$num_regions == region_num & region_data_4plus$run_name == round_num, "freq_regions"]
+#region_data[region_data$num_regions == region_num & region_data$run_name == round_num, "counts"]
+#region_data_3[region_data_3$num_regions == region_num & region_data_3$run_name == round_num, "counts"]
+#region_data_4plus[region_data_4plus$num_regions == region_num & region_data_4plus$run_name == round_num, "counts"]
 #nrow(complement_data[complement_data$run_name == region_num,])
-#region_data[region_data$run_name == round_num & region_data$num_regions == region_num, "prop_regions"]
-#region_data_3[region_data_3$run_name == round_num & region_data_3$num_regions == region_num, "prop_regions"]
-#region_data_4plus[region_data_4plus$run_name == round_num & region_data_4plus$num_regions == region_num, "prop_regions"]
-
-# set NAs to 0
-region_data[is.na(region_data)] <- 0
-region_data_gapped[is.na(region_data_gapped)] <- 0
-region_data_not_gapped[is.na(region_data_not_gapped)] <- 0
-region_data_3[is.na(region_data_3)] <- 0
-region_data_4[is.na(region_data_4)] <- 0
-region_data_under5[is.na(region_data_under5)] <- 0
-region_data_5[is.na(region_data_5)] <- 0
-region_data_6[is.na(region_data_6)] <- 0
-region_data_7[is.na(region_data_7)] <- 0
-region_data_8[is.na(region_data_8)] <- 0
-region_data_4plus[is.na(region_data_4plus)] <- 0
-region_data_5plus[is.na(region_data_5plus)] <- 0
-
-# calculate proportions
-region_data$prop_regions <- region_data$prop_regions*100
-region_data_gapped$prop_regions <- region_data_gapped$prop_regions*100
-region_data_not_gapped$prop_regions <- region_data_not_gapped$prop_regions*100
-region_data_3$prop_regions <- region_data_3$prop_regions*100
-region_data_4$prop_regions <- region_data_4$prop_regions*100
-region_data_under5$prop_regions <- region_data_under5$prop_regions*100
-region_data_5$prop_regions <- region_data_5$prop_regions*100
-region_data_6$prop_regions <- region_data_6$prop_regions*100
-region_data_7$prop_regions <- region_data_7$prop_regions*100
-region_data_8$prop_regions <- region_data_8$prop_regions*100
-region_data_4plus$prop_regions <- region_data_4plus$prop_regions*100
-region_data_5plus$prop_regions <- region_data_5plus$prop_regions*100
+#region_data[region_data$run_name == round_num & region_data$num_regions == region_num, "rel_freq"]
+#region_data_3[region_data_3$run_name == round_num & region_data_3$num_regions == region_num, "rel_freq"]
+#region_data_4plus[region_data_4plus$run_name == round_num & region_data_4plus$num_regions == region_num, "rel_freq"]
 
 # loop over each round for max_regions, max_regions_not_gapped, max_regions_3, max_regions_under5
-freq_regions_rounds <- rep(NA, num_rounds)
-prop_regions_rounds <- rep(NA, num_rounds)
-freq_regions_rounds_not_gapped <- rep(NA, num_rounds)
-prop_regions_rounds_not_gapped <- rep(NA, num_rounds)
-freq_regions_rounds_3 <- rep(NA, num_rounds)
-prop_regions_rounds_3 <- rep(NA, num_rounds)
-freq_regions_rounds_under5 <- rep(NA, num_rounds)
-prop_regions_rounds_under5 <- rep(NA, num_rounds)
+counts_rounds <- rep(NA, num_rounds)
+rel_freq_rounds <- rep(NA, num_rounds)
+counts_rounds_not_gapped <- rep(NA, num_rounds)
+rel_freq_rounds_not_gapped <- rep(NA, num_rounds)
+counts_rounds_3 <- rep(NA, num_rounds)
+rel_freq_rounds_3 <- rep(NA, num_rounds)
+#counts_rounds_under5 <- rep(NA, num_rounds)
+#rel_freq_rounds_under5 <- rep(NA, num_rounds)
 for (round_num in 0:num_rounds) {
   # combine rows for number of regions >6
-  freq_regions_rounds[round_num] <- sum(region_data[region_data$run_name == round_num & region_data$num_regions > 6, "freq_regions"])
-  prop_regions_rounds[round_num] <- sum(region_data[region_data$run_name == round_num & region_data$num_regions > 6, "prop_regions"])
-  freq_regions_rounds_not_gapped[round_num] <- sum(region_data_not_gapped[region_data_not_gapped$run_name == round_num & region_data_not_gapped$num_regions > 6, "freq_regions"])
-  prop_regions_rounds_not_gapped[round_num] <- sum(region_data_not_gapped[region_data_not_gapped$run_name == round_num & region_data_not_gapped$num_regions > 6, "prop_regions"])
-  freq_regions_rounds_3[round_num] <- sum(region_data_3[region_data_3$run_name == round_num & region_data_3$num_regions > 6, "freq_regions"])
-  prop_regions_rounds_3[round_num] <- sum(region_data_3[region_data_3$run_name == round_num & region_data_3$num_regions > 6, "prop_regions"])
-  freq_regions_rounds_under5[round_num] <- sum(region_data_under5[region_data_under5$run_name == round_num & region_data_under5$num_regions > 6, "freq_regions"])
-  prop_regions_rounds_under5[round_num] <- sum(region_data_under5[region_data_under5$run_name == round_num & region_data_under5$num_regions > 6, "prop_regions"])
+  counts_rounds[round_num] <- sum(region_data[region_data$run_name == round_num & region_data$num_regions > 6, "counts"])
+  rel_freq_rounds[round_num] <- sum(region_data[region_data$run_name == round_num & region_data$num_regions > 6, "rel_freq"])
+  counts_rounds_not_gapped[round_num] <- sum(region_data_not_gapped[region_data_not_gapped$run_name == round_num & region_data_not_gapped$num_regions > 6, "counts"])
+  rel_freq_rounds_not_gapped[round_num] <- sum(region_data_not_gapped[region_data_not_gapped$run_name == round_num & region_data_not_gapped$num_regions > 6, "rel_freq"])
+  counts_rounds_3[round_num] <- sum(region_data_3[region_data_3$run_name == round_num & region_data_3$num_regions > 6, "counts"])
+  rel_freq_rounds_3[round_num] <- sum(region_data_3[region_data_3$run_name == round_num & region_data_3$num_regions > 6, "rel_freq"])
+  #counts_rounds_under5[round_num] <- sum(region_data_under5[region_data_under5$run_name == round_num & region_data_under5$num_regions > 6, "counts"])
+  #rel_freq_rounds_under5[round_num] <- sum(region_data_under5[region_data_under5$run_name == round_num & region_data_under5$num_regions > 6, "rel_freq"])
 }
 
 # create updated data frame for plotting for max_regions, max_regions_not_gapped, max_regions_3, max_regions_under5
@@ -557,8 +529,8 @@ region_data_out <- region_data[region_data$num_regions <= 6,]
 region_data_subset <- cbind(
   run_name = round_list,
   num_regions = rep(">6", num_rounds),
-  freq_regions = freq_regions_rounds,
-  prop_regions = prop_regions_rounds,
+  counts = counts_rounds,
+  rel_freq = rel_freq_rounds,
   region_color = rep(region_data[region_data$num_regions == 7, "region_color"][1], num_rounds)
 )
 region_data_out <- rbind(region_data_out, region_data_subset)
@@ -566,8 +538,8 @@ region_data_out_not_gapped <- region_data_not_gapped[region_data_not_gapped$num_
 region_data_subset_not_gapped <- cbind(
   run_name = round_list,
   num_regions = rep(">6", num_rounds),
-  freq_regions = freq_regions_rounds_not_gapped,
-  prop_regions = prop_regions_rounds_not_gapped,
+  counts = counts_rounds_not_gapped,
+  rel_freq = rel_freq_rounds_not_gapped,
   region_color = rep(region_data_not_gapped[region_data_not_gapped$num_regions == 7, "region_color"][1], num_rounds)
 )
 region_data_out_not_gapped <- rbind(region_data_out_not_gapped, region_data_subset_not_gapped)
@@ -575,20 +547,20 @@ region_data_out_3 <- region_data_3[region_data_3$num_regions <= 6,]
 region_data_subset_3 <- cbind(
   run_name = round_list,
   num_regions = rep(">6", num_rounds),
-  freq_regions = freq_regions_rounds_3,
-  prop_regions = prop_regions_rounds_3,
+  counts = counts_rounds_3,
+  rel_freq = rel_freq_rounds_3,
   region_color = rep(region_data_3[region_data_3$num_regions == 7, "region_color"][1], num_rounds)
 )
 region_data_out_3 <- rbind(region_data_out_3, region_data_subset_3)
-region_data_out_under5 <- region_data_under5[region_data_under5$num_regions <= 6,]
-region_data_subset_under5 <- cbind(
-  run_name = round_list,
-  num_regions = rep(">6", num_rounds),
-  freq_regions = freq_regions_rounds_under5,
-  prop_regions = prop_regions_rounds_under5,
-  region_color = rep(region_data_under5[region_data_under5$num_regions == 7, "region_color"][1], num_rounds)
-)
-region_data_out_under5 <- rbind(region_data_out_under5, region_data_subset_under5)
+#region_data_out_under5 <- region_data_under5[region_data_under5$num_regions <= 6,]
+#region_data_subset_under5 <- cbind(
+#  run_name = round_list,
+#  num_regions = rep(">6", num_rounds),
+#  counts = counts_rounds_under5,
+#  rel_freq = rel_freq_rounds_under5,
+#  region_color = rep(region_data_under5[region_data_under5$num_regions == 7, "region_color"][1], num_rounds)
+#)
+#region_data_out_under5 <- rbind(region_data_out_under5, region_data_subset_under5)
 
 # set desired order for plotting
 desired_order <- c(">6", "6", "5", "4", "3", "2", "1", "0")
@@ -607,8 +579,8 @@ region_data_4 <-  region_data_4 %>% arrange(factor(num_regions, levels = desired
 region_data_4$num_regions <- factor(region_data_4$num_regions, levels=desired_order)
 region_data_5 <-  region_data_5 %>% arrange(factor(num_regions, levels = desired_order))
 region_data_5$num_regions <- factor(region_data_5$num_regions, levels=desired_order)
-region_data_out_under5 <-  region_data_out_under5 %>% arrange(factor(num_regions, levels = desired_order))
-region_data_out_under5$num_regions <- factor(region_data_out_under5$num_regions, levels=desired_order)
+#region_data_out_under5 <-  region_data_out_under5 %>% arrange(factor(num_regions, levels = desired_order))
+#region_data_out_under5$num_regions <- factor(region_data_out_under5$num_regions, levels=desired_order)
 region_data_6 <-  region_data_6 %>% arrange(factor(num_regions, levels = desired_order))
 region_data_6$num_regions <- factor(region_data_6$num_regions, levels=desired_order)
 region_data_7 <-  region_data_7 %>% arrange(factor(num_regions, levels = desired_order))
@@ -620,15 +592,40 @@ region_data_4plus$num_regions <- factor(region_data_4plus$num_regions, levels=de
 region_data_5plus <-  region_data_5plus %>% arrange(factor(num_regions, levels = desired_order))
 region_data_5plus$num_regions <- factor(region_data_5plus$num_regions, levels=desired_order)
 
-# create bar plots of total overhang identity percent
+# add log RPM data
+region_data_out$log_rel_freq <- log10(as.numeric(region_data_out$rel_freq))
+region_data_out[region_data_out$log_rel_freq == -Inf, "log_rel_freq"] <- 0
+region_data_gapped$log_rel_freq <- log10(as.numeric(region_data_gapped$rel_freq))
+region_data_gapped[region_data_gapped$log_rel_freq == -Inf, "log_rel_freq"] <- 0
+region_data_not_gapped$log_rel_freq <- log10(as.numeric(region_data_not_gapped$rel_freq))
+region_data_not_gapped[region_data_not_gapped$log_rel_freq == -Inf, "log_rel_freq"] <- 0
+region_data_out_3$log_rel_freq <- log10(as.numeric(region_data_out_3$rel_freq))
+region_data_out_3[region_data_out_3$log_rel_freq == -Inf, "log_rel_freq"] <- 0
+region_data_4$log_rel_freq <- log10(as.numeric(region_data_4$rel_freq))
+region_data_4[region_data_4$log_rel_freq == -Inf, "log_rel_freq"] <- 0
+region_data_5$log_rel_freq <- log10(as.numeric(region_data_5$rel_freq))
+region_data_5[region_data_5$log_rel_freq == -Inf, "log_rel_freq"] <- 0
+region_data_6$log_rel_freq <- log10(as.numeric(region_data_6$rel_freq))
+region_data_6[region_data_6$log_rel_freq == -Inf, "log_rel_freq"] <- 0
+region_data_7$log_rel_freq <- log10(as.numeric(region_data_7$rel_freq))
+region_data_7[region_data_7$log_rel_freq == -Inf, "log_rel_freq"] <- 0
+region_data_8$log_rel_freq <- log10(as.numeric(region_data_8$rel_freq))
+region_data_8[region_data_8$log_rel_freq == -Inf, "log_rel_freq"] <- 0
+region_data_4plus$log_rel_freq <- log10(as.numeric(region_data_4plus$rel_freq))
+region_data_4plus[region_data_4plus$log_rel_freq == -Inf, "log_rel_freq"] <- 0
+region_data_5plus$log_rel_freq <- log10(as.numeric(region_data_5plus$rel_freq))
+region_data_5plus[region_data_5plus$log_rel_freq == -Inf, "log_rel_freq"] <- 0
 
-regions_counts_plot <- ggplot(region_data_out, aes(fill=num_regions, y=as.numeric(prop_regions), x=as.character(run_name))) + 
-  geom_bar(position="stack", stat="identity") +
+# create plots of total overhang identity log RPM
+
+regions_counts_plot <- ggplot(data=region_data_out, aes(x=as.character(run_name), y=log_rel_freq, group=num_regions, color=region_color))+
+  geom_line(size = 1.25) +
+  geom_point(size = 2.75) +
   theme_classic(base_size = 16) +
-  scale_fill_manual(breaks = region_data_out$num_regions, values = region_data_out$region_color, labels = region_data_out$num_regions) +
-  guides(y = guide_axis(cap = "upper")) +#, x = guide_axis(cap = "upper")) +
-  labs(fill = "Number of\nRegions") +
-  ylab("Proportion") +
+  scale_color_identity(name = "Number of\nRegions", labels = region_data_out$num_regions, breaks = region_data_out$region_color, guide = "legend") +
+  scale_y_continuous(limits=c(0, 6), breaks=seq(0, 6, 1)) +
+  guides(y = guide_axis(cap = "upper"), x = guide_axis(cap = "upper")) +
+  ylab("Log RPM") +
   xlab("Round")
 # save the plot
 exportFile <- paste(out_dir, "/overhang_regions_counts_total_chart.png", sep = "")
@@ -636,13 +633,14 @@ png(exportFile, units="in", width=5, height=4, res=300)
 print(regions_counts_plot)
 dev.off()
 
-regions_counts_plot_gapped <- ggplot(region_data_gapped, aes(fill=num_regions, y=as.numeric(prop_regions), x=as.character(run_name))) + 
-  geom_bar(position="stack", stat="identity") +
+regions_counts_plot_gapped <- ggplot(data=region_data_gapped, aes(x=as.character(run_name), y=log_rel_freq, group=num_regions, color=region_color))+
+  geom_line(size = 1.25) +
+  geom_point(size = 2.75) +
   theme_classic(base_size = 16) +
-  scale_fill_manual(breaks = region_data_gapped$num_regions, values = region_data_gapped$region_color, labels = region_data_gapped$num_regions) +
-  guides(y = guide_axis(cap = "upper")) +#, x = guide_axis(cap = "upper")) +
-  labs(fill = "Number of\nRegions") +
-  ylab("Proportion") +
+  scale_color_identity(name = "Number of\nRegions", labels = region_data_gapped$num_regions, breaks = region_data_gapped$region_color, guide = "legend") +
+  scale_y_continuous(limits=c(0, 6), breaks=seq(0, 6, 1)) +
+  guides(y = guide_axis(cap = "upper"), x = guide_axis(cap = "upper")) +
+  ylab("Log RPM") +
   xlab("Round")
 # save the plot
 exportFile <- paste(out_dir, "/overhang_regions_gapped_counts_total_chart.png", sep = "")
@@ -650,13 +648,14 @@ png(exportFile, units="in", width=5, height=4, res=300)
 print(regions_counts_plot_gapped)
 dev.off()
 
-regions_counts_plot_not_gapped <- ggplot(region_data_out_not_gapped, aes(fill=num_regions, y=as.numeric(prop_regions), x=as.character(run_name))) + 
-  geom_bar(position="stack", stat="identity") +
+regions_counts_plot_not_gapped <- ggplot(data=region_data_not_gapped, aes(x=as.character(run_name), y=log_rel_freq, group=num_regions, color=region_color))+
+  geom_line(size = 1.25) +
+  geom_point(size = 2.75) +
   theme_classic(base_size = 16) +
-  scale_fill_manual(breaks = region_data_out_not_gapped$num_regions, values = region_data_out_not_gapped$region_color, labels = region_data_out_not_gapped$num_regions) +
-  guides(y = guide_axis(cap = "upper")) +#, x = guide_axis(cap = "upper")) +
-  labs(fill = "Number of\nRegions") +
-  ylab("Proportion") +
+  scale_color_identity(name = "Number of\nRegions", labels = region_data_not_gapped$num_regions, breaks = region_data_not_gapped$region_color, guide = "legend") +
+  scale_y_continuous(limits=c(0, 6), breaks=seq(0, 6, 1)) +
+  guides(y = guide_axis(cap = "upper"), x = guide_axis(cap = "upper")) +
+  ylab("Log RPM") +
   xlab("Round")
 # save the plot
 exportFile <- paste(out_dir, "/overhang_regions_not_gapped_counts_total_chart.png", sep = "")
@@ -664,13 +663,14 @@ png(exportFile, units="in", width=5, height=4, res=300)
 print(regions_counts_plot_not_gapped)
 dev.off()
 
-regions_counts_plot_3 <- ggplot(region_data_out_3, aes(fill=num_regions, y=as.numeric(prop_regions), x=as.character(run_name))) + 
-  geom_bar(position="stack", stat="identity") +
+regions_counts_plot_3 <- ggplot(data=region_data_out_3, aes(x=as.character(run_name), y=log_rel_freq, group=num_regions, color=region_color))+
+  geom_line(size = 1.25) +
+  geom_point(size = 2.75) +
   theme_classic(base_size = 16) +
-  scale_fill_manual(breaks = region_data_out_3$num_regions, values = region_data_out_3$region_color, labels = region_data_out_3$num_regions) +
-  guides(y = guide_axis(cap = "upper")) +#, x = guide_axis(cap = "upper")) +
-  labs(fill = "Number of\nRegions") +
-  ylab("Proportion") +
+  scale_color_identity(name = "Number of\nRegions", labels = region_data_out_3$num_regions, breaks = region_data_out_3$region_color, guide = "legend") +
+  scale_y_continuous(limits=c(0, 6), breaks=seq(0, 6, 1)) +
+  guides(y = guide_axis(cap = "upper"), x = guide_axis(cap = "upper")) +
+  ylab("Log RPM") +
   xlab("Round")
 # save the plot
 exportFile <- paste(out_dir, "/overhang_regions_3_counts_total_chart.png", sep = "")
@@ -678,13 +678,14 @@ png(exportFile, units="in", width=5, height=4, res=300)
 print(regions_counts_plot_3)
 dev.off()
 
-regions_counts_plot_4 <- ggplot(region_data_4, aes(fill=num_regions, y=as.numeric(prop_regions), x=as.character(run_name))) + 
-  geom_bar(position="stack", stat="identity") +
+regions_counts_plot_4 <- ggplot(data=region_data_4, aes(x=as.character(run_name), y=log_rel_freq, group=num_regions, color=region_color))+
+  geom_line(size = 1.25) +
+  geom_point(size = 2.75) +
   theme_classic(base_size = 16) +
-  scale_fill_manual(breaks = region_data_4$num_regions, values = region_data_4$region_color, labels = region_data_4$num_regions) +
-  guides(y = guide_axis(cap = "upper")) +#, x = guide_axis(cap = "upper")) +
-  labs(fill = "Number of\nRegions") +
-  ylab("Proportion") +
+  scale_color_identity(name = "Number of\nRegions", labels = region_data_4$num_regions, breaks = region_data_4$region_color, guide = "legend") +
+  scale_y_continuous(limits=c(0, 6), breaks=seq(0, 6, 1)) +
+  guides(y = guide_axis(cap = "upper"), x = guide_axis(cap = "upper")) +
+  ylab("Log RPM") +
   xlab("Round")
 # save the plot
 exportFile <- paste(out_dir, "/overhang_regions_4_counts_total_chart.png", sep = "")
@@ -692,7 +693,7 @@ png(exportFile, units="in", width=5, height=4, res=300)
 print(regions_counts_plot_4)
 dev.off()
 
-#regions_counts_plot_under5 <- ggplot(region_data_out_under5, aes(fill=num_regions, y=as.numeric(prop_regions), x=as.character(run_name))) + 
+#regions_counts_plot_under5 <- ggplot(region_data_out_under5, aes(fill=num_regions, y=as.numeric(rel_freq), x=as.character(run_name))) + 
 #  geom_bar(position="stack", stat="identity") +
 #  theme_classic(base_size = 16) +
 #  scale_fill_manual(breaks = region_data_out_under5$num_regions, values = region_data_out_under5$region_color, labels = region_data_out_under5$num_regions) +
@@ -706,13 +707,14 @@ dev.off()
 #print(regions_counts_plot_under5)
 #dev.off()
 
-regions_counts_plot_5 <- ggplot(region_data_5, aes(fill=num_regions, y=as.numeric(prop_regions), x=as.character(run_name))) + 
-  geom_bar(position="stack", stat="identity") +
+regions_counts_plot_5 <- ggplot(data=region_data_5, aes(x=as.character(run_name), y=log_rel_freq, group=num_regions, color=region_color))+
+  geom_line(size = 1.25) +
+  geom_point(size = 2.75) +
   theme_classic(base_size = 16) +
-  scale_fill_manual(breaks = region_data_5$num_regions, values = region_data_5$region_color, labels = region_data_5$num_regions) +
-  guides(y = guide_axis(cap = "upper")) +#, x = guide_axis(cap = "upper")) +
-  labs(fill = "Number of\nRegions") +
-  ylab("Proportion") +
+  scale_color_identity(name = "Number of\nRegions", labels = region_data_5$num_regions, breaks = region_data_5$region_color, guide = "legend") +
+  scale_y_continuous(limits=c(0, 6), breaks=seq(0, 6, 1)) +
+  guides(y = guide_axis(cap = "upper"), x = guide_axis(cap = "upper")) +
+  ylab("Log RPM") +
   xlab("Round")
 # save the plot
 exportFile <- paste(out_dir, "/overhang_regions_5_counts_total_chart.png", sep = "")
@@ -720,13 +722,14 @@ png(exportFile, units="in", width=5, height=4, res=300)
 print(regions_counts_plot_5)
 dev.off()
 
-regions_counts_plot_6 <- ggplot(region_data_6, aes(fill=num_regions, y=as.numeric(prop_regions), x=as.character(run_name))) + 
-  geom_bar(position="stack", stat="identity") +
+regions_counts_plot_6 <- ggplot(data=region_data_6, aes(x=as.character(run_name), y=log_rel_freq, group=num_regions, color=region_color))+
+  geom_line(size = 1.25) +
+  geom_point(size = 2.75) +
   theme_classic(base_size = 16) +
-  scale_fill_manual(breaks = region_data_6$num_regions, values = region_data_6$region_color, labels = region_data_6$num_regions) +
-  guides(y = guide_axis(cap = "upper")) +#, x = guide_axis(cap = "upper")) +
-  labs(fill = "Number of\nRegions") +
-  ylab("Proportion") +
+  scale_color_identity(name = "Number of\nRegions", labels = region_data_6$num_regions, breaks = region_data_6$region_color, guide = "legend") +
+  scale_y_continuous(limits=c(0, 6), breaks=seq(0, 6, 1)) +
+  guides(y = guide_axis(cap = "upper"), x = guide_axis(cap = "upper")) +
+  ylab("Log RPM") +
   xlab("Round")
 # save the plot
 exportFile <- paste(out_dir, "/overhang_regions_6_counts_total_chart.png", sep = "")
@@ -734,13 +737,14 @@ png(exportFile, units="in", width=5, height=4, res=300)
 print(regions_counts_plot_6)
 dev.off()
 
-regions_counts_plot_7 <- ggplot(region_data_7, aes(fill=num_regions, y=as.numeric(prop_regions), x=as.character(run_name))) + 
-  geom_bar(position="stack", stat="identity") +
+regions_counts_plot_7 <- ggplot(data=region_data_7, aes(x=as.character(run_name), y=log_rel_freq, group=num_regions, color=region_color))+
+  geom_line(size = 1.25) +
+  geom_point(size = 2.75) +
   theme_classic(base_size = 16) +
-  scale_fill_manual(breaks = region_data_7$num_regions, values = region_data_7$region_color, labels = region_data_7$num_regions) +
-  guides(y = guide_axis(cap = "upper")) +#, x = guide_axis(cap = "upper")) +
-  labs(fill = "Number of\nRegions") +
-  ylab("Proportion") +
+  scale_color_identity(name = "Number of\nRegions", labels = region_data_7$num_regions, breaks = region_data_7$region_color, guide = "legend") +
+  scale_y_continuous(limits=c(0, 6), breaks=seq(0, 6, 1)) +
+  guides(y = guide_axis(cap = "upper"), x = guide_axis(cap = "upper")) +
+  ylab("Log RPM") +
   xlab("Round")
 # save the plot
 exportFile <- paste(out_dir, "/overhang_regions_7_counts_total_chart.png", sep = "")
@@ -748,13 +752,14 @@ png(exportFile, units="in", width=5, height=4, res=300)
 print(regions_counts_plot_7)
 dev.off()
 
-regions_counts_plot_8 <- ggplot(region_data_8, aes(fill=num_regions, y=as.numeric(prop_regions), x=as.character(run_name))) + 
-  geom_bar(position="stack", stat="identity") +
+regions_counts_plot_8 <- ggplot(data=region_data_8, aes(x=as.character(run_name), y=log_rel_freq, group=num_regions, color=region_color))+
+  geom_line(size = 1.25) +
+  geom_point(size = 2.75) +
   theme_classic(base_size = 16) +
-  scale_fill_manual(breaks = region_data_8$num_regions, values = region_data_8$region_color, labels = region_data_8$num_regions) +
-  guides(y = guide_axis(cap = "upper")) +#, x = guide_axis(cap = "upper")) +
-  labs(fill = "Number of\nRegions") +
-  ylab("Proportion") +
+  scale_color_identity(name = "Number of\nRegions", labels = region_data_8$num_regions, breaks = region_data_8$region_color, guide = "legend") +
+  scale_y_continuous(limits=c(0, 6), breaks=seq(0, 6, 1)) +
+  guides(y = guide_axis(cap = "upper"), x = guide_axis(cap = "upper")) +
+  ylab("Log RPM") +
   xlab("Round")
 # save the plot
 exportFile <- paste(out_dir, "/overhang_regions_8_counts_total_chart.png", sep = "")
@@ -762,13 +767,14 @@ png(exportFile, units="in", width=5, height=4, res=300)
 print(regions_counts_plot_8)
 dev.off()
 
-regions_counts_plot_4plus <- ggplot(region_data_4plus, aes(fill=num_regions, y=as.numeric(prop_regions), x=as.character(run_name))) + 
-  geom_bar(position="stack", stat="identity") +
+regions_counts_plot_4plus <- ggplot(data=region_data_4plus, aes(x=as.character(run_name), y=log_rel_freq, group=num_regions, color=region_color))+
+  geom_line(size = 1.25) +
+  geom_point(size = 2.75) +
   theme_classic(base_size = 16) +
-  scale_fill_manual(breaks = region_data_4plus$num_regions, values = region_data_4plus$region_color, labels = region_data_4plus$num_regions) +
-  guides(y = guide_axis(cap = "upper")) +#, x = guide_axis(cap = "upper")) +
-  labs(fill = "Number of\nRegions") +
-  ylab("Proportion") +
+  scale_color_identity(name = "Number of\nRegions", labels = region_data_4plus$num_regions, breaks = region_data_4plus$region_color, guide = "legend") +
+  scale_y_continuous(limits=c(0, 6), breaks=seq(0, 6, 1)) +
+  guides(y = guide_axis(cap = "upper"), x = guide_axis(cap = "upper")) +
+  ylab("Log RPM") +
   xlab("Round")
 # save the plot
 exportFile <- paste(out_dir, "/overhang_regions_4plus_counts_total_chart.png", sep = "")
@@ -776,13 +782,14 @@ png(exportFile, units="in", width=5, height=4, res=300)
 print(regions_counts_plot_4plus)
 dev.off()
 
-regions_counts_plot_5plus <- ggplot(region_data_5plus, aes(fill=num_regions, y=as.numeric(prop_regions), x=as.character(run_name))) + 
-  geom_bar(position="stack", stat="identity") +
+regions_counts_plot_5plus <- ggplot(data=region_data_5plus, aes(x=as.character(run_name), y=log_rel_freq, group=num_regions, color=region_color))+
+  geom_line(size = 1.25) +
+  geom_point(size = 2.75) +
   theme_classic(base_size = 16) +
-  scale_fill_manual(breaks = region_data_5plus$num_regions, values = region_data_5plus$region_color, labels = region_data_5plus$num_regions) +
-  guides(y = guide_axis(cap = "upper")) +#, x = guide_axis(cap = "upper")) +
-  labs(fill = "Number of\nRegions") +
-  ylab("Proportion") +
+  scale_color_identity(name = "Number of\nRegions", labels = region_data_5plus$num_regions, breaks = region_data_5plus$region_color, guide = "legend") +
+  scale_y_continuous(limits=c(0, 6), breaks=seq(0, 6, 1)) +
+  guides(y = guide_axis(cap = "upper"), x = guide_axis(cap = "upper")) +
+  ylab("Log RPM") +
   xlab("Round")
 # save the plot
 exportFile <- paste(out_dir, "/overhang_regions_5plus_counts_total_chart.png", sep = "")
@@ -791,12 +798,12 @@ print(regions_counts_plot_5plus)
 dev.off()
 
 # create bar plot of total overhang identity percent with labels
-#regions_counts_plot_perc <- ggplot(region_data_out, aes(fill=num_regions, y=as.numeric(prop_regions), x=as.character(run_name))) + 
+#regions_counts_plot_perc <- ggplot(region_data_out, aes(fill=num_regions, y=as.numeric(rel_freq), x=as.character(run_name))) + 
 #  geom_bar(position="stack", stat="identity") +
 #  theme_classic(base_size = 16) +
 #  scale_fill_manual(breaks = region_data_out$num_regions, values = region_data_out$region_color, labels = region_data_out$num_regions) +
 #  guides(y = guide_axis(cap = "upper")) +#, x = guide_axis(cap = "upper")) +
-#  geom_text(aes(label=paste0(sprintf("%1.1f", as.numeric(prop_regions)),"%")),
+#  geom_text(aes(label=paste0(sprintf("%1.1f", as.numeric(rel_freq)),"%")),
 #            position=position_stack(vjust=0.5), size = 3, color = "white") +
 #  labs(fill = "Number of\nRegions") +
 #  ylab("Proportion") +
@@ -818,27 +825,3 @@ complement_data[complement_data$sequence == gsub("U", "T", "AAAAGUUUCGCUGAAUUGGA
 complement_data[complement_data$sequence == gsub("U", "T", "CCGGUCUUAAGCCCCUGCGUUGCGGAAAUGCACGUUGCCC"),"num_regions"][1]
 complement_data[complement_data$sequence == gsub("U", "T", "GACGGACGGUCGCGGUAACCUAUGACCAUGAGACGGAACA"),"num_regions"][1]
 complement_data[complement_data$sequence == gsub("U", "T", "UGAUGAAUCGGCAUACGUGGGUCAGAGUCAUAGUGCGACA"),"num_regions"][1]
-
-# check number of 3 regions for family peaks
-complement_data[complement_data$sequence == gsub("U", "T", "GAAUGCUGCCAACCGUGCGGGCUAAUUGGCAGACUGAGCU"),"num_regions_3"][1]
-complement_data[complement_data$sequence == gsub("U", "T", "CCUAGCUAGCGCUGACUAGGACAGAUGAGCGGCGGAACCA"),"num_regions_3"][1]
-complement_data[complement_data$sequence == gsub("U", "T", "UUAGUGAAAUUGGUGCCCAAGCAGAGAAUUGGGAUAAAUC"),"num_regions_3"][1]
-complement_data[complement_data$sequence == gsub("U", "T", "GAACCCUUAUCACAGUCGUGCGGAUUUGUAAGCCUAAGCG"),"num_regions_3"][1]
-complement_data[complement_data$sequence == gsub("U", "T", "AGAGACCGUGAGCUUGCGGAAUGUUAGCAGAACAGAACUG"),"num_regions_3"][1]
-complement_data[complement_data$sequence == gsub("U", "T", "AGCCACUGCGGAAGACCUUAAGAGGUGUAAUUGCUCACCC"),"num_regions_3"][1]
-complement_data[complement_data$sequence == gsub("U", "T", "AAAAGUUUCGCUGAAUUGGACAGACCACCGCGUGAAGUGG"),"num_regions_3"][1]
-complement_data[complement_data$sequence == gsub("U", "T", "CCGGUCUUAAGCCCCUGCGUUGCGGAAAUGCACGUUGCCC"),"num_regions_3"][1]
-complement_data[complement_data$sequence == gsub("U", "T", "GACGGACGGUCGCGGUAACCUAUGACCAUGAGACGGAACA"),"num_regions_3"][1]
-complement_data[complement_data$sequence == gsub("U", "T", "UGAUGAAUCGGCAUACGUGGGUCAGAGUCAUAGUGCGACA"),"num_regions_3"][1]
-
-# check number of > 4 regions for family peaks
-complement_data[complement_data$sequence == gsub("U", "T", "GAAUGCUGCCAACCGUGCGGGCUAAUUGGCAGACUGAGCU"),"num_regions_4plus"][1]
-complement_data[complement_data$sequence == gsub("U", "T", "CCUAGCUAGCGCUGACUAGGACAGAUGAGCGGCGGAACCA"),"num_regions_4plus"][1]
-complement_data[complement_data$sequence == gsub("U", "T", "UUAGUGAAAUUGGUGCCCAAGCAGAGAAUUGGGAUAAAUC"),"num_regions_4plus"][1]
-complement_data[complement_data$sequence == gsub("U", "T", "GAACCCUUAUCACAGUCGUGCGGAUUUGUAAGCCUAAGCG"),"num_regions_4plus"][1]
-complement_data[complement_data$sequence == gsub("U", "T", "AGAGACCGUGAGCUUGCGGAAUGUUAGCAGAACAGAACUG"),"num_regions_4plus"][1]
-complement_data[complement_data$sequence == gsub("U", "T", "AGCCACUGCGGAAGACCUUAAGAGGUGUAAUUGCUCACCC"),"num_regions_4plus"][1]
-complement_data[complement_data$sequence == gsub("U", "T", "AAAAGUUUCGCUGAAUUGGACAGACCACCGCGUGAAGUGG"),"num_regions_4plus"][1]
-complement_data[complement_data$sequence == gsub("U", "T", "CCGGUCUUAAGCCCCUGCGUUGCGGAAAUGCACGUUGCCC"),"num_regions_4plus"][1]
-complement_data[complement_data$sequence == gsub("U", "T", "GACGGACGGUCGCGGUAACCUAUGACCAUGAGACGGAACA"),"num_regions_4plus"][1]
-complement_data[complement_data$sequence == gsub("U", "T", "UGAUGAAUCGGCAUACGUGGGUCAGAGUCAUAGUGCGACA"),"num_regions_4plus"][1]

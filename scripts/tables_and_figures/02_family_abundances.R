@@ -93,9 +93,6 @@ for (run_num in min(run_list):max(run_list)) {
 # sort cluster data
 cluster_data <- cluster_data[order(cluster_data$family_ID, decreasing = FALSE),]  
 
-# normalize counts by calculating relative frequencies in reads per million (RPM)
-cluster_data$rel_freq <- (cluster_data$read_abun/100)*1000000
-
 # setup ligation rates and diversity data for plotting
 ligation_rates_data <- cbind(ligation_rates[ligation_rates$stat == "rate",], ligation_rates[ligation_rates$stat == "error", "value"])
 ligation_rates_data <- ligation_rates_data[ , !(names(ligation_rates_data) %in% c("stat", "stat_color"))]
@@ -150,8 +147,13 @@ png(exportFile, units="in", width=5, height=4, res=300)
 print(cluster_abundances_plot)
 dev.off()
 
+# normalize counts by calculating relative frequencies in reads per million (RPM)
+cluster_data$rel_freq <- (cluster_data$read_abun/100)*1000000
+cluster_data$log_rel_freq <- log10(cluster_data$rel_freq)
+cluster_data[cluster_data$log_rel_freq == -Inf, "log_rel_freq"] <- 0
+
 # line plot with log RPM per round for each of the families
-log_rpm_plot <- ggplot(data=cluster_data, aes(x=as.character(run_name), y=log10(rel_freq), group=family_ID, color=cluster_color))+
+log_rpm_plot <- ggplot(data=cluster_data, aes(x=as.character(run_name), y=log_rel_freq, group=family_ID, color=cluster_color))+
   geom_line(size = 1.25) +
   geom_point(size = 2.75) +
   theme_classic(base_size = 16) +

@@ -79,15 +79,16 @@ colnames(complement_data_dissimilar_round8_out) <- c("counts", "sequence", "fami
 write.csv(complement_data_dissimilar_round8_identities, file = paste(out_dir, "/overhang_conservation_wobble_dissimilar_round8_identities.csv", sep = ""), row.names = FALSE, quote = FALSE)
 write.csv(complement_data_dissimilar_round8_out, file = paste(out_dir, "/overhang_conservation_wobble_dissimilar_round8.csv", sep = ""), row.names = FALSE, quote = FALSE)
 
-# replace 0's and 3's with <5
-complement_data[complement_data$tag == 0, "tag"] <- "<5"
-complement_data[complement_data$tag == 2, "tag"] <- "<5"
-complement_data[complement_data$tag == 3, "tag"] <- "<5"
-complement_data[complement_data$tag == 4, "tag"] <- "<5"
+# replace <5 base matches with <5
+#complement_data[complement_data$tag == 0, "tag"] <- "<5"
+#complement_data[complement_data$tag == 2, "tag"] <- "<5"
+#complement_data[complement_data$tag == 3, "tag"] <- "<5"
+#complement_data[complement_data$tag == 4, "tag"] <- "<5"
 
 # vectors of bins (total, consecutive, gaped)
 #tag_bins <- unique(complement_data$tag)
-tag_bins <- c("<5", "5", "3_3", "6", "4_3", "3_4", "7", "8")
+#tag_bins <- c("<5", "5", "3_3", "6", "4_3", "3_4", "7", "8")
+tag_bins <- c("2", "3", "4", "5", "3_3", "6", "4_3", "3_4", "7", "8")
 
 # set data lengths
 data_length <- length(tag_bins)
@@ -150,12 +151,14 @@ write.csv(complement_counts_out, file = paste(out_dir, "/", counts_run_num, "_ov
 
 # get lists of tags
 #tag_list <- unique(complement_counts_out$tag)
-tag_list <- c("8", "7", "4_3", "3_4", "6", "3_3", "5", "<5")
+#tag_list <- c("8", "7", "4_3", "3_4", "6", "3_3", "5", "<5")
+tag_list <- c("8", "7", "4_3", "3_4", "6", "3_3", "5", "4", "3", "2")
 
 # add mapping table
 identity_mappings <- data.frame(
   tag = tag_list,
-  colors = safe_colors[1:8]
+  #colors = safe_colors[1:8]
+  colors = safe_colors[1:10]
 )
 
 # add placeholder columns
@@ -178,7 +181,8 @@ complement_counts_out$tag <- as.factor(complement_counts_out$tag)
 
 # sort the data for plotting
 complement_counts_total <-  complement_counts_out %>% arrange(factor(tag, levels = tag_list))
-complement_counts_total$tag <- factor(complement_counts_total$tag, levels = c("8", "7", "4_3", "3_4", "6", "3_3", "5", "<5"))
+#complement_counts_total$tag <- factor(complement_counts_total$tag, levels = c("8", "7", "4_3", "3_4", "6", "3_3", "5", "<5"))
+complement_counts_total$tag <- factor(complement_counts_total$tag, levels = c("8", "7", "4_3", "3_4", "6", "3_3", "5", "4", "3", "2"))
 
 ## plots using sequencing read counts
 
@@ -196,6 +200,27 @@ base_abun_plot <- ggplot(data=complement_counts_total, aes(x=as.character(run_na
 exportFile <- paste(out_dir, "/overhang_percent_abundance_total.png", sep = "")
 png(exportFile, units="in", width=5, height=4, res=300)
 print(base_abun_plot)
+dev.off()
+
+# normalize counts by calculating relative frequencies in reads per million (RPM)
+complement_counts_total$rel_freq <- (complement_counts_total$frac_abundance)*1000000
+complement_counts_total$log_rel_freq <- log10(complement_counts_total$rel_freq)
+complement_counts_total[complement_counts_total$log_rel_freq == -Inf, "log_rel_freq"] <- 0
+
+# create line plot of total overhang identity log10 RPM
+base_log_plot <- ggplot(data=complement_counts_total, aes(x=as.character(run_name), y=log_rel_freq, group=tag, color=colors))+
+  geom_line(size = 1.25) +
+  geom_point(size = 2.75) +
+  theme_classic(base_size = 16) +
+  scale_color_identity(name = "Complementarity", labels = complement_counts_total$tag, breaks = complement_counts_total$colors, guide = "legend") +
+  scale_y_continuous(limits=c(0, 6), breaks=seq(0, 6, 1)) +
+  guides(y = guide_axis(cap = "upper"), x = guide_axis(cap = "upper")) +
+  ylab("Log RPM") +
+  xlab("Round")
+# save the plot
+exportFile <- paste(out_dir, "/overhang_log_RPM_total.png", sep = "")
+png(exportFile, units="in", width=5, height=4, res=300)
+print(base_log_plot)
 dev.off()
 
 # create bar plot of total overhang identity percent
@@ -328,3 +353,6 @@ exportFile <- paste(out_dir, "/overhang_percent_abundance_unique_total_chart_t0_
 png(exportFile, units="in", width=6, height=4, res=300)
 print(base_counts_plot_perc_subset)
 dev.off()
+
+# export data
+write.csv(complement_counts_combined, file = paste(out_dir, "/overhang_complement_counts_combined.csv", sep = ""), row.names = FALSE, quote = FALSE)

@@ -138,9 +138,9 @@ for (cluster_num in min(cluster_list):max(cluster_list)) {
                          midpoint = max(base_counts$conservation)/2,
                          na.value = "white") +
     coord_fixed() +
-    geom_text(aes(label = round(conservation_na, digits = 2)), size = 4, colour =ifelse(base_counts$conservation_na < 50, "black", "white"))
+    geom_text(aes(label = round(conservation_na, digits = 0)), size = 4, colour =ifelse(base_counts$conservation_na < 50, "black", "white"))
   # save the plot
-  exportFile <- paste(out_dir, "/family", fam_num, "_base_conservation.png", sep = "")
+  exportFile <- paste(out_dir, "/family", fam_num, "_base_conservation_rounded.png", sep = "")
   png(exportFile, units="in", width=20, height=3, res=300)
   print(base_counts_plot)
   dev.off()

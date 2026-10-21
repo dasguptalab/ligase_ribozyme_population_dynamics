@@ -8,6 +8,10 @@
 # script to run job scripts that identify conserved regions
 # usage: qsub 13e_conservation_r0.sh runNum
 # usage ex: qsub 13e_conservation_r0.sh 1
+## 1518475
+## 1518485
+## 1518486
+## 1518487
 
 # load the software
 module load bio/0724
