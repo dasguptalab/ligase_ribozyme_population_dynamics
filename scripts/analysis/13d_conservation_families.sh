@@ -7,7 +7,6 @@
 
 # retrieve analysis outputs absolute path
 outputsPath=$(grep "outputs:" ../../"inputs/inputPaths_HPC.txt" | tr -d " " | sed "s/outputs://g")
-#outputsPath=$(grep "outputs:" ../../"inputs/inputPaths_local.txt" | tr -d " " | sed "s/outputs://g")
 
 # set outputs directory
 outDir=$outputsPath"/13d_overhang_conservation_families"
@@ -16,8 +15,7 @@ outDir=$outputsPath"/13d_overhang_conservation_families"
 mkdir $outDir
 
 # read in sequence count data for the specified round
-seqsFile="/scratch365/ebrooks5/RNA_evolution/outputs/tables_and_figures/ST2_family_table/r8_family_count_data.csv"
-#seqsFile="/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/figures/ST2_family_table/r8_family_count_data.csv"
+seqsFile="/temp180/mpfrende/ebrooks5/RNA_evolution/outputs/tables_and_figures/01_family_tables/r8_family_count_data.csv"
 
 # run the analysis
 Rscript 13_sequence_conservation.R $outDir $seqsFile

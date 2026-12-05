@@ -6,7 +6,6 @@
 # usage: bash 13a_conservation.sh
 
 # retrieve analysis outputs absolute path
-#outputsPath="/Users/bamflappy/PfrenderLab/RNA_evolution/outputs"
 outputsPath=$(grep "outputs:" ../../"inputs/inputPaths_HPC.txt" | tr -d " " | sed "s/outputs://g")
 
 # set outputs directory

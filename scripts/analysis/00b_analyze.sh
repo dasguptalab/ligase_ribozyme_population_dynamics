@@ -57,7 +57,6 @@ countsOut=$outputsPath"/read_counts.txt"
 # add headers
 echo "run,length" > $lengthsOut
 echo "run,count,sequence" > $countsOut
-#echo "run,total,quality,unique,diversity"
 
 # check analysis type
 if [[ $analysisType == "cleaned" || $analysisType == "combined" || $analysisType == "formatted" ]]; then
@@ -66,7 +65,6 @@ if [[ $analysisType == "cleaned" || $analysisType == "combined" || $analysisType
 	for i in $readPath"/"*; do echo $i; cat $i | awk 'NR%2==1' | wc -l; done > $namesOut
 	# count unique read sequences
 	echo "Calculating unique read sequence counts..."
-	#for i in $readPath"/"*; do echo $i; cat $i | awk 'NR%2==0' | sort -u | wc -l; done > $uniqueOut
 	for i in $readPath"/"*; do echo $i; cat $i | awk 'NR%2==0' | awk '!seen[$0]++' | wc -l; done > $uniqueOut
 else
 	# count read names
@@ -74,7 +72,6 @@ else
 	for i in $readPath"/"*; do echo $i; cat $i | awk 'NR%4==1' | wc -l; done > $namesOut
 	# count unique read sequences
 	echo "Calculating unique read sequence counts..."
-	#for i in $readPath"/"*; do echo $i; cat $i | awk 'NR%4==2' | sort -u | wc -l; done > $uniqueOut
 	for i in $readPath"/"*; do echo $i; cat $i | awk 'NR%4==2' | awk '!seen[$0]++' | wc -l; done > $uniqueOut
 fi
 
@@ -85,18 +82,14 @@ for f1 in $readPath"/"*; do
 	# check analysis type
 	if [[ $analysisType == "cleaned" || $analysisType == "combined" || $analysisType == "formatted" ]]; then
 		# print read lengths
-		#cat $f1 | awk 'NR%2==0 {print length($0)}' | sort -n | uniq -c > $lengthsOut".tmp.txt"
 		cat $f1 | awk 'NR%2==0 {print length($0)}' | awk '!seen[$0]++' > $lengthsOut".tmp.txt"
 		# print read counts
 		cat $f1 | awk 'NR%2==0' | sort | uniq -c | sort -nrk1 > $countsOut".tmp.txt"
-		#cat $f1 | awk 'NR%2==0' | awk '!seen[$0]++' | sort -rk1 > $countsOut".tmp.txt"
 	else
 		# print read lengths
-		#cat $f1 | awk 'NR%4==2 {print length($0)}' | sort -n | uniq -c > $lengthsOut".tmp.txt"
 		cat $f1 | awk 'NR%4==2 {print length($0)}' | awk '!seen[$0]++' > $lengthsOut".tmp.txt"
 		# print read counts
 		cat $f1 | awk 'NR%4==2' | sort | uniq -c | sort -nrk1 > $countsOut".tmp.txt"
-		#cat $f1 | awk 'NR%4==2' | awk '!seen[$0]++' | sort -rk1 > $countsOut".tmp.txt"
 	fi
 	# get the run tag
 	runTag=$(basename $f1 | cut -d"_" -f1)

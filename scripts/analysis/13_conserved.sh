@@ -12,17 +12,12 @@
 module load bio/0724
 
 # retrieve the input round number
-#roundNum="1"
 roundNum=$1
 
 # set outputs directory
-#outDir="/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/13a_overhang_conservation_all"
-#outDir="/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/13a_overhang_conservation_above2"
 outDir=$2
 
 # read in sequence count data for the specified round
-#seqsFile="/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/09a_quantified_all/counts_plot_table_noDoped.csv"
-#seqsFile="/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/09b_quantified_above2/counts_plot_table_noDoped.csv"
 seqsFile=$3
 
 # status message

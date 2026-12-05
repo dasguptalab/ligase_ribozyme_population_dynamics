@@ -4,17 +4,12 @@
 
 # script to run job scripts that identify conserved regions
 # usage: bash 13b_conservation.sh
-## test_23May2025
-## jobs 1733990 to 1733997
 
 # retrieve analysis outputs absolute path
-#outputsPath="/Users/bamflappy/PfrenderLab/RNA_evolution/outputs"
 outputsPath=$(grep "outputs:" ../../"inputs/inputPaths_HPC.txt" | tr -d " " | sed "s/outputs://g")
 
 # set outputs directory
 outDir=$outputsPath"/13b_overhang_conservation_above2"
-#outDir=$outputsPath"/test_22May2025/13b_overhang_conservation_above2"
-#outDir=$outputsPath"/test_23May2025/13b_overhang_conservation_above2"
 
 # create outputs directory
 mkdir $outDir

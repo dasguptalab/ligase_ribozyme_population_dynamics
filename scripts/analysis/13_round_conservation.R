@@ -13,24 +13,18 @@ args = commandArgs(trailingOnly=TRUE)
 options(scipen=10000)
 
 # import libraries
-#library(ggplot2)
 library(scales)
-#library(rcartocolor)
 library(stringr)
 
 # set the input round number
-#round_num <- "8"
 round_num <- args[1]
 round_name <- paste("r", round_num, "_S", round_num, "_L001", sep = "")
 
 # set outputs directory
-#out_dir <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/figures/F5_overhang_conservation_all"
 out_dir <- args[2]
 dir.create(out_dir, showWarnings = FALSE)
 
 # read in sequence data
-#seqs_input <- read.csv("/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/09a_quantified/counts_plot_table_noDoped.csv", colClasses=c("run_name"="character", "counts_run_name"="character"))
-#seqsFile <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/09a_quantified_all/r8_S8_L001_in_r8_S8_L001_counts_plot_table.csv"
 seqsFile <- args[3]
 seqs_input <- read.csv(seqsFile, colClasses=c("run_name"="character", "counts_run_name"="character"))
 
@@ -39,9 +33,6 @@ seqs_input <- seqs_input[seqs_input$run_name == round_num & seqs_input$counts_ru
 
 # pad the sequences for the sliding window
 seqs_input$sequence <- paste0("XXXXXX", seqs_input$sequence, "XXXXXX")
-
-# color blind safe plotting palette
-#safe_colors <- c(carto_pal(name="Safe"), palette.colors(palette = "Okabe-Ito"))
 
 # A pairs with U and G pairs with C, but G also pairs with U
 # G (C, U)
@@ -70,9 +61,6 @@ overhang <- unlist(strsplit(overhang, ""))
 rev_overhang <- rev(overhang)
 
 # set expected overhang (ATTCCGCA) reverse complement (TGCGGAAT) sequence
-#complement_seq <- c("T","G","C","G","G","A","A","T","G","C")
-#complement_seq <- c("TGCGGAATGC")
-#complement_seq <- c("T","G","C","G","G")
 complement_seq <- c("TGCGGAAT")
 
 # store the expected complement in an array
@@ -88,19 +76,13 @@ complement_seq <- unlist(strsplit(complement_seq, ""))
 # TGCGGA[G]T
 
 # numbers of high quality reads
-#quality_doped <- c(1039660, 1067585, 1033048, 866423, 981844, 916485, 582260, 889374, 865509, 807849, 1143871)
 quality <- c(1039660, 1067585, 1033048, 866423, 981844, 916485, 582260, 889374)
-#unique_reads <- c(1036229, 1063996, 1029483, 863123, 966495, 500507, 92366, 108529)
-#filtered_reads <- c(18, 19, 26, 27, 1585, 10626, 7230, 6315)
 
 # list of round IDs
 round_list <- unique(seqs_input$run_name)
 
 # convert list of sequences into a matrix
 seq_matrix <- do.call(rbind, type.convert(strsplit(seqs_input$sequence, ""), as.is = TRUE))
-
-# trim the sequence to keep the bases of the overhang
-#seq_matrix <- seqs_input_matrix[,16:20]
 
 # set seqeunce and overhang complement lengths
 seq_length <- 6 + 40 + 6
