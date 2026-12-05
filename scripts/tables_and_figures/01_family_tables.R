@@ -3,7 +3,7 @@
 # created by: Elizabeth Brooks
 
 # R script to create family data tables for plotting
-# usage: 01_ST2_family_tables.R
+# usage: 01_family_tables.R
 
 # turn of scientific notation
 options(scipen=10000)
@@ -12,22 +12,20 @@ options(scipen=10000)
 library(ggplot2)
 library(scales)
 library(rcartocolor)
-#library(plyr)
 
 # set outputs directory
-out_dir <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/tables_and_figures"
+out_dir <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs_30Nov2026/tables_and_figures"
 
 # create outputs directory
 dir.create(out_dir, showWarnings = FALSE)
 
 # set outputs directory
-out_dir <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/tables_and_figures/ST2_family_table"
+out_dir <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs_30Nov2026/tables_and_figures/01_family_tables"
 
 # create outputs directory
 dir.create(out_dir, showWarnings = FALSE)
 
 # numbers of high quality reads
-#quality_doped <- c(1039660, 1067585, 1033048, 866423, 981844, 916485, 582260, 889374, 865509, 807849, 1143871)
 quality <- c(1039660, 1067585, 1033048, 866423, 981844, 916485, 582260, 889374)
 unique <- c(1036229, 1063996, 1029483, 863123, 966495, 500507, 92366, 108529)
 
@@ -35,7 +33,6 @@ unique <- c(1036229, 1063996, 1029483, 863123, 966495, 500507, 92366, 108529)
 r8_peaks <- read.csv("/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/08_summarized_1500/r8_S8_L001_cluster_peaks_table.csv")
 
 # read in sequence family count data
-#seqs_family <- read.csv("/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/11a_family_identification/family_identities_atLeast90.csv")
 r8_seqs_family <- read.csv("/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/11b_family_identification_above2/r8_S8_L001_family_identities_max_atLeast90.csv")
 
 # set the round num
@@ -45,7 +42,6 @@ roundNum <- 8
 cluster_list <- r8_peaks$cluster_ID
 
 # color blind safe plotting palette
-#safe_colors <- c(carto_pal(name="Safe"), "#000000")
 safe_colors <- carto_pal(name="Safe")[1:length(cluster_list)]
 
 # create cluster data frame

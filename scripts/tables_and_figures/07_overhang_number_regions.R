@@ -1,5 +1,7 @@
 #!/usr/bin/env Rscript
 
+# created by: Elizabeth Brooks
+
 # R script to create overhang conservation plots
 # usage: 07_overhang_number_regions.R
 
@@ -20,11 +22,9 @@ num_rounds <- 8
 
 # numbers of high quality reads
 quality <- c(1039660, 1067585, 1033048, 866423, 981844, 916485, 582260, 889374)
-#unique_reads <- c(1036229, 1063996, 1029483, 863123, 966495, 500507, 92366, 108529)
-#above_two_reads <- c(18, 19, 26, 27, 1585, 10626, 7230, 6315)
 
 # set outputs directory
-out_dir <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/tables_and_figures/overhang_number_regions_above2"
+out_dir <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs_30Nov2026/tables_and_figures/07_overhang_number_regions"
 #out_dir <- args[2]
 dir.create(out_dir, showWarnings = FALSE)
 
@@ -39,18 +39,16 @@ complement_data_rounds[is.na(complement_data_rounds)] <- 0
 # copy data frame for later plotting
 complement_data <- complement_data_rounds
 
-#keep sequences with at least a 4bp consecutive match (100*4/8 = 50)
-#complement_data_similar <- complement_data[complement_data$identity >= 50, c("sequence", "counts", "counts_run_name")]
+# keep sequences with at least a 4bp consecutive match (100*4/8 = 50)
 complement_data_dissimilar <- complement_data[complement_data$identity < 50, c("run_name", "sequence_ID", "sequence", "counts", "counts_run_name", "complement", "identity")]
 complement_data_dissimilar_round8 <- complement_data_dissimilar[complement_data_dissimilar$counts_run_name == "r8_S8_L001", c("run_name", "sequence_ID", "sequence", "counts", "complement", "identity")]
 
 # read in sequences that have at least 90% identity to any peak
-#seqs_identities <- read.csv("/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/11b_family_identification_above2/family_identities_max_atLeast90.csv")
 seqs_identities <- read.csv("/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/11b_family_identification_above2/family_identities_max.csv")
 seqs_identities <- seqs_identities[c("run_name", "sequence_ID", "sequence", "peak_cluster_ID", "peak_identity")]
 
 # read in family data
-fam_data <- read.csv("/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/tables_and_figures/ST2_family_table/r8_family_count_data.csv")
+fam_data <- read.csv("/Users/bamflappy/PfrenderLab/RNA_evolution/outputs_30Nov2026/tables_and_figures/01_family_tables/r8_family_count_data.csv")
 
 # setup cluster list
 cluster_list <- fam_data$cluster_ID
@@ -66,8 +64,6 @@ for (cluster_num in min(cluster_list):max(cluster_list)) {
 complement_data_dissimilar_round8_identities <- right_join(seqs_identities, complement_data_dissimilar_round8, by=c("run_name", "sequence_ID"), keep = FALSE)
 
 # clean up data
-#complement_data_dissimilar_round8_out <- complement_data_dissimilar_round8_identities[c("counts", "sequence.y", "family_ID", "peak_identity", "complement", "identity")]
-#colnames(complement_data_dissimilar_round8_out) <- c("counts", "sequence", "family_ID", "peak_identity", "complement", "identity")
 complement_data_dissimilar_round8_out <- complement_data_dissimilar_round8_identities[c("counts", "sequence.y", "family_ID", "peak_identity")]
 colnames(complement_data_dissimilar_round8_out) <- c("counts", "sequence", "family_ID", "peak_identity")
 
@@ -134,14 +130,6 @@ complement_counts_out$perc_abundance <- 100*complement_counts_out$frac_abundance
 # export data
 write.csv(complement_counts_out, file = paste(out_dir, "/", counts_run_num, "_overhang_conservation_wobble.csv", sep = ""), row.names = FALSE, quote = FALSE)
 
-# loop over each run
-#for (run_num in 1:8) {
-# calculate fraction abundance
-#  complement_counts_sorted[complement_counts_sorted$run_name == run_num, "frac_abundance_unique"] <- complement_counts_sorted[complement_counts_sorted$run_name == run_num, "counts_unique"]/unique_reads[run_num]
-#}
-# calculate percent abundance
-#complement_counts_sorted$perc_abundance_unique <- complement_counts_sorted$frac_abundance_unique*100
-
 # get lists of tags
 #tag_list <- unique(complement_counts_out$tag)
 tag_list <- c("8", "7", "4_3", "3_4", "6", "3_3", "5", "4", "<4")
@@ -167,8 +155,6 @@ for (label_num in 1:nrow(identity_mappings)) {
 
 # setup data for plotting
 complement_counts_out$tag <- as.factor(complement_counts_out$tag)
-#complement_counts_out <- complement_counts_out[complement_counts_out$tag != 3,]
-#complement_counts_out <- complement_counts_out[complement_counts_out$tag != 4,]
 
 # sort the data for plotting
 complement_counts_total <-  complement_counts_out %>% arrange(factor(tag, levels = tag_list))

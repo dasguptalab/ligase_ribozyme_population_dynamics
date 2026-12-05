@@ -21,13 +21,13 @@ safe_colors <- c(carto_pal(name="Safe"), palette.colors(palette = "Okabe-Ito"))
 num_rounds <- 1
 
 # set outputs directory
-#out_dir <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/tables_and_figures/overhang_conservation_t0_run1"
-out_dir <- args[1]
+out_dir <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs_30Nov2026/tables_and_figures/13f_characterize_r0"
+#out_dir <- args[1]
 dir.create(out_dir, showWarnings = FALSE)
 
 # read in complement data
-#seqsFile <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/13e_conservation_r0_run1/overhang_data_wobble.csv"
-seqsFile <- args[2]
+seqsFile <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/13e_conservation_r0/13e_conservation_r0_run1/overhang_data_wobble.csv"
+#seqsFile <- args[2]
 complement_data <- read.csv(seqsFile)
 
 # replace NAs with zeros
@@ -43,21 +43,21 @@ complement_data_dissimilar <- complement_data[complement_data$identity < 25, c("
 write.csv(complement_data_dissimilar, file = paste(out_dir, "/overhang_conservation_wobble_dissimilar_t0.csv", sep = ""), row.names = FALSE, quote = FALSE)
 
 # replace 0's and 3's with <4
-complement_data[complement_data$tag == 0, "tag"] <- "<5"
-complement_data[complement_data$tag == 3, "tag"] <- "<5"
-complement_data[complement_data$tag == 4, "tag"] <- "<5"
-complement_data[complement_data$tag == 2, "tag"] <- "<5"
+#complement_data[complement_data$tag == 0, "tag"] <- "<5"
+#complement_data[complement_data$tag == 3, "tag"] <- "<5"
+#complement_data[complement_data$tag == 4, "tag"] <- "<5"
+#complement_data[complement_data$tag == 2, "tag"] <- "<5"
 
 # get lists of identities and types
 #tag_list <- unique(complement_data$tag)
-tag_list <- c("8", "7", "4_3", "3_4", "6", "3_3", "5", "<5")
-#tag_list <- c("8", "7", "4_3", "3_4", "6", "3_3", "5", "4", "3", "2", "0")
+#tag_list <- c("8", "7", "4_3", "3_4", "6", "3_3", "5", "<5")
+tag_list <- c("8", "7", "4_3", "3_4", "6", "3_3", "5", "4", "3", "2", "0")
 
 # add mapping table
 identity_mappings <- data.frame(
   tag = tag_list,
-  colors = safe_colors[1:8]
-  #colors = safe_colors[1:11]
+  #colors = safe_colors[1:8]
+  colors = safe_colors[1:11]
 )
 
 # add placeholder columns
@@ -86,8 +86,8 @@ base_data <- data.frame(
   num_bases = as.character(base_names),
   freq_bases = c(unname(base_tbl)),
   #base_color = rev(safe_colors[1:length(base_tbl)])
-  base_color = rev(c("#000", safe_colors[1:5], safe_colors[11:12]))
-  #base_color = rev(c("#000", safe_colors[1:5], safe_colors[9:12]))
+  #base_color = rev(c("#000", safe_colors[1:5], safe_colors[11:12]))
+  base_color = rev(c("#000", safe_colors[1:5], safe_colors[9:12]))
 )
 total_freq <- sum(base_data$freq_bases)
 base_data$perc_freq <- (base_data$freq_bases/total_freq)*100

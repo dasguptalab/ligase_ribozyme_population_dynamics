@@ -3,7 +3,7 @@
 # created by: Elizabeth Brooks
 
 # R script to create family abundance plots
-# usage: 02_F2A_F2B_F2C_family_abundances.R
+# usage: 02_family_abundances.R
 
 # turn of scientific notation
 options(scipen=10000)
@@ -19,7 +19,7 @@ library(dplyr)
 safe_colors <- c(carto_pal(name="Safe"), "#000000", "#D55E00", "#0072B2", "#F0E442", "#E69F00", "#009E73", "#999999")
 
 # set outputs directory
-out_dir <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/tables_and_figures/F2A_F2B_F2C_family_abundances_above2"
+out_dir <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs_30Nov2026/tables_and_figures/02_family_abundances"
 
 # create outputs directory
 dir.create(out_dir, showWarnings = FALSE)
@@ -28,12 +28,10 @@ dir.create(out_dir, showWarnings = FALSE)
 ligation_rates <- read.csv("/Users/bamflappy/PfrenderLab/RNA_evolution/ligation_rates_table.csv")
 
 # numbers of high quality reads
-#quality_doped <- c(1039660, 1067585, 1033048, 866423, 981844, 916485, 582260, 889374, 865509, 807849, 1143871)
 quality <- c(1039660, 1067585, 1033048, 866423, 981844, 916485, 582260, 889374)
-#unique <- c(1036229, 1063996, 1029483, 863123, 966495, 500507, 92366, 108529)
 
 # read in family data
-fam_data <- read.csv("/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/tables_and_figures/ST2_family_table/r8_family_count_data.csv")
+fam_data <- read.csv("/Users/bamflappy/PfrenderLab/RNA_evolution/outputs_30Nov2026/tables_and_figures/01_family_tables/r8_family_count_data.csv")
 
 # read in sequences that have at least 90% identity to any peak
 seqs_identities <- read.csv("/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/11b_family_identification_above2/family_identities_max_atLeast90.csv")
@@ -101,11 +99,10 @@ diversity_data <- ligation_rates[ligation_rates$stat == "diversity",]
 ligation_driversity_data <- merge(ligation_rates_data, diversity_data)
 colnames(ligation_driversity_data) <- c("run_name","rate","error","diversity","stat","stat_color")
 ligation_driversity_data <- ligation_driversity_data[,c("run_name","rate","error","diversity")]
-#coeff <- (max(ligation_driversity_data$rate)+max(ligation_driversity_data$error))/max(ligation_driversity_data$diversity)
 coeff <- 0.05/max(ligation_driversity_data$diversity)
 
 # setup axis title
-axis_title <- bquote(italic('k')[obs](h^-1))
+axis_title <- bquote(italic('k')[obs]~(h^-1))
 
 # combined line plot of ligation rates with diversity
 ligation_rates_diversity <- ggplot(ligation_driversity_data, aes(run_name)) +
@@ -177,7 +174,6 @@ for (run_num in 1:8) {
   # add read abundances
   peaks_data[peaks_data$run_name == run_num, "read_abun"] <- 100*peaks_data[peaks_data$run_name == run_num, "counts"]/quality[run_num]
 }
-#peaks_data$read_abun <- as.numeric(peaks_data$read_abun)
 peaks_data <- peaks_data[,c("run_name","read_counts","read_abun","sequence")]
 
 # rename columns
@@ -245,7 +241,6 @@ family_identities_subset_plot <- ggplot(data=identity_table_subset, aes(x=as.cha
   geom_point() +
   theme_classic(base_size = 16) +
   scale_color_identity(name = "Family", labels = identity_table_subset$family_ID, breaks = identity_table_subset$family_color, guide = "legend") +
-  #scale_y_continuous(labels = function(x) paste0(x, "%")) +
   guides(y = guide_axis(cap = "upper"), x = guide_axis(cap = "upper")) +
   ylab("Percent Unique") +
   xlab("Round")

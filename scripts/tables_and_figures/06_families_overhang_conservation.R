@@ -3,7 +3,7 @@
 # created by: Elizabeth Brooks
 
 # R script to create overhang conservation plots
-# usage: 07_family_overhang_conservation.R
+# usage: 06_families_overhang_conservation.R
 
 # turn of scientific notation
 options(scipen=10000)
@@ -22,11 +22,9 @@ num_rounds <- 8
 
 # numbers of high quality reads
 quality <- c(1039660, 1067585, 1033048, 866423, 981844, 916485, 582260, 889374)
-#unique_reads <- c(1036229, 1063996, 1029483, 863123, 966495, 500507, 92366, 108529)
-#above_two_reads <- c(18, 19, 26, 27, 1585, 10626, 7230, 6315)
 
 # set outputs directory
-out_dir <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/tables_and_figures/families_overhang_conservation_above2"
+out_dir <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs_30Nov2026/tables_and_figures/06_families_overhang_conservation"
 dir.create(out_dir, showWarnings = FALSE)
 
 # read in identity data
@@ -34,7 +32,7 @@ identityFile <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/13b_overhang
 complement_data_rounds <- read.csv(identityFile)
 
 # read in family data
-familyFile <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/tables_and_figures/F4A_family_base_conservation_above2_r8_unique/family_sequences.csv"
+familyFile <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs_30Nov2026/tables_and_figures/04_family_base_conservation/family_sequences.csv"
 family_data <- read.csv(familyFile)
 
 # add complement data
@@ -257,6 +255,7 @@ max_regions_7 <- max(complement_data$num_regions_7, na.rm = TRUE)
 max_regions_8 <- max(complement_data$num_regions_8, na.rm = TRUE)
 
 # setup data lengths
+min_rounds <- 1
 num_fams <- 10
 min_fam <- 1
 data_length <- (max_regions)*num_fams

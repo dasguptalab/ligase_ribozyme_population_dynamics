@@ -3,7 +3,7 @@
 # created by: Elizabeth Brooks
 
 # R script to create family base conservation plots
-# usage: 04_F4A_family_base_conservation.R
+# usage: 04_family_base_conservation.R
 
 # turn of scientific notation
 options(scipen=10000)
@@ -15,10 +15,7 @@ library(rcartocolor)
 library(stringr)
 
 # set outputs directory
-#out_dir <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/tables_and_figures/F4A_family_base_conservation_above2"
-#out_dir <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/tables_and_figures/F4A_family_base_conservation_above2_r8"
-#out_dir <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/tables_and_figures/F4A_family_base_conservation_above2_unique"
-out_dir <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/tables_and_figures/F4A_family_base_conservation_above2_r8_unique"
+out_dir <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs_30Nov2026/tables_and_figures/04_family_base_conservation"
 
 # create outputs directory
 dir.create(out_dir, showWarnings = FALSE)
@@ -27,7 +24,7 @@ dir.create(out_dir, showWarnings = FALSE)
 safe_colors <- c(carto_pal(name="Safe"), "#000000")
 
 # read in family data
-fam_data <- read.csv("/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/tables_and_figures/ST2_family_table/r8_family_count_data.csv")
+fam_data <- read.csv("/Users/bamflappy/PfrenderLab/RNA_evolution/outputs_30Nov2026/tables_and_figures/01_family_tables/r8_family_count_data.csv")
 
 # read in cluster family data
 cluster_data <- read.csv("/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/11b_family_identification_above2/family_identities_max_atLeast90.csv")
@@ -67,8 +64,6 @@ seqs_matrix <- data.frame()
 
 # loop over each cluster
 for (cluster_num in min(cluster_list):max(cluster_list)) {
-#for (cluster_num in 1:1) {
-  #cluster_num <- 1
   # convert list of sequences into a matrix
   seqs_matrix <- do.call(rbind, type.convert(strsplit(cluster_data[cluster_data$cluster_ID == cluster_num, "sequence"], ""), as.is = TRUE))
   # set family number
@@ -89,7 +84,6 @@ for (cluster_num in min(cluster_list):max(cluster_list)) {
     base_counts$conservation[index+1] <- 100*sum(str_count(seqs_matrix[,base_num], "C"))/nrow(seqs_matrix)
     base_counts$conservation[index+2] <- 100*sum(str_count(seqs_matrix[,base_num], "G"))/nrow(seqs_matrix)
     base_counts$conservation[index_max] <- 100*sum(str_count(seqs_matrix[,base_num], "T"))/nrow(seqs_matrix)
-    # to-do: update read conservation
     # add percent read conservation of each base character
     base_counts$read_conservation[index] <- 100*sum(str_count(seqs_matrix[,base_num], "A"))/nrow(seqs_matrix)
     base_counts$read_conservation[index+1] <- 100*sum(str_count(seqs_matrix[,base_num], "C"))/nrow(seqs_matrix)
@@ -103,8 +97,6 @@ for (cluster_num in min(cluster_list):max(cluster_list)) {
   }
   # change zeros to NAs for plotting
   base_counts$conservation_na <- ifelse(base_counts$conservation == 0, NA, base_counts$conservation)
-  # change the bases to factors for plotting
-  #base_counts$base <- factor(base_counts$base, levels=c("U", "G", "C", "A"))
   # set family plot title
   run_title <- paste("Family", fam_num, "Nucleotide Conservation")
   # create heatmap of base conservation
@@ -119,10 +111,6 @@ for (cluster_num in min(cluster_list):max(cluster_list)) {
              colour = safe_colors[2], fill = "transparent", linewidth = 1.5) +
     # overhang compliment
     annotate("rect", xmin = c(15.5), xmax = c(23.5), ymin = c(0.5), ymax = c(4.5),
-             #xmin = c(15.5, 16.5, 17.5, 18.5, 19.5, 20.5, 21.5, 22.5, 23.5, 24.5), xmax = c(16.5, 17.5, 18.5, 19.5, 20.5, 21.5, 22.5, 23.5, 24.5, 25.5), 
-             #ymin = c(3.5, 2.5, 1.5, 2.5, 2.5, 0.5, 0.5, 3.5, 2.5, 1.5), ymax = c(4.5, 3.5, 2.5, 3.5, 3.5, 1.5, 1.5, 4.5, 3.5, 2.5), 
-             #xmin = c(15.5, 16.5, 17.5, 18.5, 19.5), xmax = c(16.5, 17.5, 18.5, 19.5, 20.5), 
-             #ymin = c(3.5, 2.5, 1.5, 2.5, 2.5), ymax = c(4.5, 3.5, 2.5, 3.5, 3.5), 
              colour = safe_colors[1], fill = "transparent", linewidth = 1.5) +
     ylab("Nucleotide") +
     xlab("Nucleotide Position") +
