@@ -14,11 +14,9 @@ sampleTag=$1
 
 # retrieve the analysis type
 analysisTag=$(grep "analysis:" ../../"inputs/inputPaths_HPC.txt" | tr -d " " | sed "s/analysis://g")
-#analysisTag=$(grep "analysis:" ../../"inputs/inputPaths_local.txt" | tr -d " " | sed "s/analysis://g")
 
 # retrieve analysis outputs absolute path
 outputsPath=$(grep "outputs:" ../../"inputs/inputPaths_HPC.txt" | tr -d " " | sed "s/outputs://g")
-#outputsPath=$(grep "outputs:" ../../"inputs/inputPaths_local.txt" | tr -d " " | sed "s/outputs://g")
 
 # retrieve the inputs path
 inputsPath=$outputsPath"/07_clustered_1500_full"
@@ -72,7 +70,6 @@ while read line; do
 	echo "Processing $clusterName ..."
 	# count the number of sequences in the current cluster
 	clusterCount=$(cat $tablesOut"/"$sampleTag"_cluster_sequences_table.clust.tmp.csv" | grep -c $clusterName)
-	#clusterCount=$(cat $tablesOut"/"$sampleTag"_cluster_sequences_table.clust.tmp.csv" | awk -F',' -v clusterIn="$clusterName" '$4==clusterIn')
 	# count the number of reads in the cluster
 	clusterReads=$(cat $tablesOut"/"$sampleTag"_cluster_sequences_table.clust.tmp.csv" | grep $clusterName | cut -d"," -f3 | awk '{s+=$1} END {print s}')
 	# separate sequence from the other data
@@ -92,12 +89,6 @@ rm $tablesOut"/"$sampleTag"_cluster_numbers.tmp.txt"
 rm $tablesOut"/"$sampleTag"_seq_headers.tmp.txt"
 rm $tablesOut"/"$sampleTag"_cluster_sequences_table"*".tmp.csv"
 rm $tablesOut"/"$sampleTag"_cluster_peaks_table"*".tmp.csv"
-
-# combine tables from each run
-#cat $tablesOut"/"*"_cluster_sequences_table.csv" | head -1 > $tablesOut"/cluster_sequences_table.csv"
-#for i in $tablesOut"/"*"_cluster_sequences_table.csv"; do tail -n+2 $i >> $tablesOut"/cluster_sequences_table.csv"; done
-#cat $tablesOut"/"*"_cluster_peaks_table.csv" | head -1 > $tablesOut"/cluster_peaks_table.csv"
-#for i in $tablesOut"/"*"cluster_peaks_table.csv"; do tail -n+2 $i >> $tablesOut"/cluster_peaks_table.csv"; done
 
 # status message
 echo "Analysis complete!"

@@ -13,11 +13,9 @@ outputsPath=$(grep "outputs:" ../../"inputs/inputPaths_HPC.txt" | tr -d " " | se
 
 # retrieve the inputs path
 inputsPath=$outputsPath"/05_combined"
-#inputsPath=$outputsPath"/14_randomized_sequences"
 
 # make a new directory for analysis
 outputsPath=$outputsPath"/06_formatted"
-#outputsPath=$inputsPath"/06_formatted"
 mkdir $outputsPath
 # check if the folder already exists
 if [ $? -ne 0 ]; then
@@ -41,7 +39,6 @@ for f1 in $inputsPath"/"*_combined\.RC\.fa; do
 	# for fasta files
 	cat $f1 | awk 'NR%2==0' | sort | uniq -c | sort -nrk1 > $outputsPath"/"$newName"_counts.tmp.txt"
 	# for fastq files
-	#cat $f1 | awk 'NR%4==2' | sort | uniq -c | sort -nrk1 > $outputsPath"/"$newName"_counts.tmp.txt"
 	# get the run tag
 	runTag=$(basename $f1 | cut -d"_" -f1)
 	# get length of output file
@@ -66,13 +63,6 @@ for f1 in $inputsPath"/"*_combined\.RC\.fa; do
 	# clean up
 	rm $outputsPath"/"$newName*".tmp."*
 done
-
-# create combined data file for plotting
-#cat /Users/bamflappy/PfrenderLab/RNA_evolution/outputs/06_formatted/*_L001_formatted.fa | sed "s/$/,/g" | tr -d '\n' | sed "s/>/\n>/g" | sed "s/,$//g"  > /Users/bamflappy/PfrenderLab/RNA_evolution/outputs/06_formatted/combined_formatted_no_doped.fa  
-#tail -n+2 /Users/bamflappy/PfrenderLab/RNA_evolution/outputs/06_formatted/combined_formatted_no_doped.fa > /Users/bamflappy/PfrenderLab/RNA_evolution/outputs/06_formatted/combined_formatted_no_doped.fa.tmp                                       
-#echo "" >> /Users/bamflappy/PfrenderLab/RNA_evolution/outputs/06_formatted/combined_formatted_no_doped.fa.tmp
-#echo "run_name,sequence_ID,counts,sequence" > /Users/bamflappy/PfrenderLab/RNA_evolution/outputs/06_formatted/combined_formatted_no_doped.fa    
-#cat /Users/bamflappy/PfrenderLab/RNA_evolution/outputs/06_formatted/combined_formatted_no_doped.fa.tmp | sed "s/>r//g" >> /Users/bamflappy/PfrenderLab/RNA_evolution/outputs/06_formatted/combined_formatted_no_doped.fa 
 
 # status message
 echo "Analysis complete!"

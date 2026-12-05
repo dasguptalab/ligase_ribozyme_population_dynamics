@@ -5,12 +5,6 @@
 # script to perform CD-Hit clustering of RNA sequence data
 # usage: bash 07_cluster.sh
 
-# perform clustering
-#cd-hit-est -i /Users/bamflappy/PfrenderLab/RNA_evolution/outputs/06_formatted/r8_S8_L001_formatted_above2.fa -o /Users/bamflappy/PfrenderLab/RNA_evolution/outputs/07_clustered/r8_S8_L001_formatted_above2  -c 0.90 -n 8
-
-# summarize the results
-#plot_len1.pl /Users/bamflappy/PfrenderLab/RNA_evolution/outputs/07_clustered_cd_hit/r8_S8_L001_formatted_above2.clstr 1,2-4,5-9,10-19,20-49,50-99,100-299,500-99999 > /Users/bamflappy/PfrenderLab/RNA_evolution/outputs/07_clustered_cd_hit/r8_S8_L001_formatted_above2.clstr_data.txt
-
 # add header to the output results
 echo "run_name,sequence_ID,read_counts,cluster_ID,sequence_counts,sequence" > /Users/bamflappy/PfrenderLab/RNA_evolution/outputs/07_clustered_cd_hit/r8_S8_L001_formatted_above2.clstr_peak_data.txt
 

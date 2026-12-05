@@ -4,6 +4,8 @@
 
 # R script to characterize the round 0 sequences
 
+args = commandArgs(trailingOnly=TRUE)
+
 # turn of scientific notation
 options(scipen=10000)
 
@@ -21,13 +23,13 @@ safe_colors <- c(carto_pal(name="Safe"), palette.colors(palette = "Okabe-Ito"))
 num_rounds <- 1
 
 # set outputs directory
-out_dir <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs_30Nov2026/tables_and_figures/13f_characterize_r0"
-#out_dir <- args[1]
+#out_dir <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs_30Nov2026/tables_and_figures/13f_characterize_r0"
+out_dir <- args[1]
 dir.create(out_dir, showWarnings = FALSE)
 
 # read in complement data
-seqsFile <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/13e_conservation_r0/13e_conservation_r0_run1/overhang_data_wobble.csv"
-#seqsFile <- args[2]
+#seqsFile <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/13e_conservation_r0/13e_conservation_r0_run1/overhang_data_wobble.csv"
+seqsFile <- args[2]
 complement_data <- read.csv(seqsFile)
 
 # replace NAs with zeros
@@ -199,19 +201,3 @@ complement_data_out <- data.frame(
 # export data
 write.csv(complement_data_out, file = paste(out_dir, "/", counts_run_num, "_overhang_data_wobble.csv", sep = ""), row.names = FALSE, quote = FALSE)
 write.csv(complement_counts, file = paste(out_dir, "/", counts_run_num, "_overhang_conservation_wobble.csv", sep = ""), row.names = FALSE, quote = FALSE)
-
-# create bar plot of total overhang identity percent
-#base_counts_plot <- ggplot(complement_counts, aes(y=perc_abundance_unique, x=tag)) + 
-#  geom_bar(stat="identity") +
-#  theme_classic(base_size = 16) +
-  #scale_fill_manual(breaks = unique(complement_counts$tag), values = unique(complement_counts$colors), labels = unique(complement_counts$tag)) +
-  #scale_y_continuous(labels = function(x) paste0(x, "%")) +
-  #guides(y = guide_axis(cap = "upper")) +#, x = guide_axis(cap = "upper")) +
-#  labs(fill = "Complementary\nBases") +
-#  ylab("Proportion") +
-#  xlab("Complementarity")
-# save the plot
-#exportFile <- paste(out_dir, "/overhang_percent_abundance_unique_r0_chart.png", sep = "")
-#png(exportFile, units="in", width=5, height=4, res=300)
-#print(base_counts_plot)
-#dev.off()

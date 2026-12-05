@@ -4,11 +4,8 @@
 
 # script to run job scripts that identify conserved regions
 # usage: bash 13b_conservation.sh
-## test_23May2025
-## jobs 1733990 to 1733997
 
 # retrieve analysis outputs absolute path
-#outputsPath="/Users/bamflappy/PfrenderLab/RNA_evolution/outputs"
 outputsPath=$(grep "outputs:" ../../"inputs/inputPaths_HPC.txt" | tr -d " " | sed "s/outputs://g")
 
 # set outputs directory

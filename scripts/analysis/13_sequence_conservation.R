@@ -13,30 +13,19 @@ args = commandArgs(trailingOnly=TRUE)
 options(scipen=10000)
 
 # import libraries
-#library(ggplot2)
 library(scales)
-#library(rcartocolor)
 library(stringr)
 
 # set outputs directory
-#out_dir <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/13d_overhang_conservation_families"
-#out_dir <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/13c_overhang_conservation_top10_above2"
-#out_dir <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/13_overhang_conservation_t0"
 out_dir <- args[1]
 dir.create(out_dir, showWarnings = FALSE)
 
 # read in sequence data
-#seqsFile <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/figures/ST2_family_table/r8_family_count_data.csv"
-#seqsFile <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/figures/F3_ST4_top10_sequences_above2/top10_sequences_rankings.csv"
-#seqsFile <- "/Users/bamflappy/PfrenderLab/RNA_evolution/outputs/14_randomized_sequences/random1_sequences_combined.RC.fa"
 seqsFile <- args[2]
 seqs_input <- read.csv(seqsFile)
 
 # pad the sequences for the sliding window
 seqs_input$sequence <- paste0("XXXXXX", seqs_input$sequence, "XXXXXX")
-
-# color blind safe plotting palette
-#safe_colors <- c(carto_pal(name="Safe"), palette.colors(palette = "Okabe-Ito"))
 
 # A pairs with U and G pairs with C, but G also pairs with U
 # G (C, U)
@@ -65,9 +54,6 @@ overhang <- unlist(strsplit(overhang, ""))
 rev_overhang <- rev(overhang)
 
 # set expected overhang (ATTCCGCA) reverse complement (TGCGGAAT) sequence
-#complement_seq <- c("T","G","C","G","G","A","A","T","G","C")
-#complement_seq <- c("TGCGGAATGC")
-#complement_seq <- c("T","G","C","G","G")
 complement_seq <- c("TGCGGAAT")
 
 # store the expected complement in an array
@@ -82,17 +68,8 @@ complement_seq <- unlist(strsplit(complement_seq, ""))
 # TGCGG[G][G]T
 # TGCGGA[G]T
 
-# numbers of high quality reads
-#quality_doped <- c(1039660, 1067585, 1033048, 866423, 981844, 916485, 582260, 889374, 865509, 807849, 1143871)
-#quality <- c(1039660, 1067585, 1033048, 866423, 981844, 916485, 582260, 889374)
-#unique_reads <- c(1036229, 1063996, 1029483, 863123, 966495, 500507, 92366, 108529)
-#filtered_reads <- c(18, 19, 26, 27, 1585, 10626, 7230, 6315)
-
 # convert list of sequences into a matrix
 seq_matrix <- do.call(rbind, type.convert(strsplit(seqs_input$sequence, ""), as.is = TRUE))
-
-# trim the sequence to keep the bases of the overhang
-#seq_matrix <- seqs_input_matrix[,16:20]
 
 # set seqeunce and overhang complement lengths
 seq_length <- 6 + 40 + 6

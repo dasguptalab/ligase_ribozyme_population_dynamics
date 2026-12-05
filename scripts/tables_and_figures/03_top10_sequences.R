@@ -13,9 +13,8 @@ library(ggplot2)
 library(scales)
 library(rcartocolor)
 library(dplyr)
-library(ComplexHeatmap)
+library(ComplexHeatmap) # https://jokergoo.github.io/ComplexHeatmap-reference/book/upset-plot.html
 library(stringr)
-# https://jokergoo.github.io/ComplexHeatmap-reference/book/upset-plot.html
 
 # supress cowplot package messages
 suppressMessages( require(cowplot) )

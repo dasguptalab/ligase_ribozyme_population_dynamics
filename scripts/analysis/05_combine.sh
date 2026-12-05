@@ -36,8 +36,5 @@ for f1 in $inputsPath"/"*_trimmed\.fa; do
 	cat $f1 $inputsPath"/"$sampleTag"_pForward.fa" $inputsPath"/"$sampleTag"_uForward.fa" | perl -lpe'tr/ATGCatgc/TACGtacg/; $_ = reverse $_ unless $.%2;' >> $outputsPath"/"$sampleTag"_combined.RC.fa"
 done
 
-# double check that there are no duplicate reads
-#for i in $outputsCombined"/"*_combined\.fa; do echo $i; cat $i | awk 'NR%2==1' | cut -d' ' -f1 | sort | uniq -c | sort -n | head; done
-
 # status message
 echo "Analysis complete!"
